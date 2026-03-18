@@ -1,28 +1,44 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { classLevels, questions } from "@/data/seed";
-import { ConfidenceLevel, Difficulty, Question } from "@/data/types";
+import { ConfidenceLevel, QuizSession } from "@/data/types";
 import { useUserProgress } from "@/hooks/useUserProgress";
+import {
+  createSession,
+  pickNextQuestion,
+  processAnswer,
+  shouldEndSession,
+  shouldEndRecallSession,
+} from "@/services/adaptiveQuizEngine";
+import { getWeakConceptData } from "@/services/activeRecall";
 import TopBar from "@/components/TopBar";
 import VideoPlayer from "@/components/VideoPlayer";
 import ConfidenceSelector from "@/components/ConfidenceSelector";
 import QuizCard from "@/components/QuizCard";
 import SummaryScreen from "@/components/SummaryScreen";
+import { useSearchParams } from "react-router-dom";
 
 type Phase = "video" | "confidence" | "quiz" | "summary";
 
-const QUIZ_LENGTH = 5;
-
 export default function LearnPage() {
   const { conceptId } = useParams<{ conceptId: string }>();
+  const [searchParams] = useSearchParams();
+  const isRecallMode = searchParams.get("recall") === "1";
   const navigate = useNavigate();
-  const { streak, totalXp, startConcept, recordAnswer, getProgress, getSessionResult } = useUserProgress();
+  const {
+    streak,
+    totalXp,
+    startConcept,
+    recordAnswer,
+    finalizeSession,
+    getSessionResult,
+  } = useUserProgress();
 
-  const [phase, setPhase] = useState<Phase>("video");
-  const [currentQ, setCurrentQ] = useState(0);
+  const [phase, setPhase] = useState<Phase>(isRecallMode ? "confidence" : "video");
+  const [session, setSession] = useState<QuizSession | null>(null);
+  const [questionIndex, setQuestionIndex] = useState(0);
 
-  // Find concept
   const concept = useMemo(() => {
     for (const cl of classLevels) {
       for (const sub of cl.subjects) {
@@ -35,47 +51,59 @@ export default function LearnPage() {
     return null;
   }, [conceptId]);
 
-  // Get filtered questions based on current difficulty
-  const progress = getProgress(conceptId || "");
-  const difficulty = progress?.currentDifficulty || "easy";
+  // Weak concept data for recall mode
+  const weakData = useMemo(
+    () => (conceptId ? getWeakConceptData(conceptId) : undefined),
+    [conceptId]
+  );
 
-  const quizQuestions = useMemo(() => {
-    if (!conceptId) return [];
-    const conceptQs = questions.filter((q) => q.conceptId === conceptId);
-
-    // Get questions at current difficulty, fallback to any available
-    const atDifficulty = conceptQs.filter((q) => q.difficulty === difficulty);
-    const pool = atDifficulty.length >= 2 ? atDifficulty : conceptQs;
-
-    // Shuffle and take QUIZ_LENGTH
-    return [...pool].sort(() => Math.random() - 0.5).slice(0, QUIZ_LENGTH);
-  }, [conceptId, difficulty]);
+  // Current question derived from session
+  const currentQuestion = useMemo(() => {
+    if (!session) return null;
+    return pickNextQuestion(
+      questions,
+      session,
+      isRecallMode ? weakData?.incorrectQuestionIds : undefined
+    );
+  }, [session, isRecallMode, weakData]);
 
   const handleConfidence = useCallback(
     (level: ConfidenceLevel) => {
-      if (conceptId) startConcept(conceptId, level);
+      if (!conceptId) return;
+      startConcept(conceptId, level);
+      const newSession = createSession(conceptId, level, isRecallMode);
+      setSession(newSession);
       setPhase("quiz");
     },
-    [conceptId, startConcept]
+    [conceptId, startConcept, isRecallMode]
   );
 
   const handleAnswer = useCallback(
     (correct: boolean) => {
-      if (conceptId && quizQuestions[currentQ]) {
-        recordAnswer(conceptId, correct, quizQuestions[currentQ].text);
-      }
-      if (currentQ + 1 >= quizQuestions.length) {
+      if (!conceptId || !session || !currentQuestion) return;
+
+      recordAnswer(conceptId, correct, currentQuestion.text, currentQuestion.id);
+      const updatedSession = processAnswer(session, currentQuestion.id, correct);
+      setSession(updatedSession);
+
+      const ended = isRecallMode
+        ? shouldEndRecallSession(updatedSession)
+        : shouldEndSession(updatedSession);
+
+      if (ended) {
+        if (concept) finalizeSession(conceptId, concept.name);
         setPhase("summary");
       } else {
-        setCurrentQ((c) => c + 1);
+        setQuestionIndex((i) => i + 1);
       }
     },
-    [conceptId, currentQ, quizQuestions, recordAnswer]
+    [conceptId, session, currentQuestion, recordAnswer, isRecallMode, concept, finalizeSession]
   );
 
   const handlePracticeAgain = () => {
-    setCurrentQ(0);
-    setPhase("video");
+    setSession(null);
+    setQuestionIndex(0);
+    setPhase(isRecallMode ? "confidence" : "video");
   };
 
   if (!concept) {
@@ -87,10 +115,34 @@ export default function LearnPage() {
   }
 
   const sessionResult = getSessionResult(conceptId || "");
+  const totalExpected = isRecallMode ? 3 : (session ? Math.max(5, session.answers.length + 1) : 5);
 
   return (
     <div className="min-h-svh bg-background flex flex-col">
       <TopBar xp={totalXp} streak={streak} />
+
+      {/* Difficulty indicator during quiz */}
+      {phase === "quiz" && session && (
+        <div className="flex items-center justify-center gap-2 py-2 bg-card border-b border-border">
+          <span className="text-xs font-display font-bold uppercase tracking-widest text-muted-foreground">
+            Difficulty:
+          </span>
+          <span
+            className={`text-xs font-display font-bold uppercase px-2 py-0.5 rounded-full
+              ${session.difficulty === "easy" ? "bg-success/15 text-success" : ""}
+              ${session.difficulty === "medium" ? "bg-warning/15 text-warning" : ""}
+              ${session.difficulty === "hard" ? "bg-destructive/15 text-destructive" : ""}
+            `}
+          >
+            {session.difficulty}
+          </span>
+          {isRecallMode && (
+            <span className="text-xs font-display font-bold uppercase px-2 py-0.5 rounded-full bg-primary/15 text-primary">
+              Recall
+            </span>
+          )}
+        </div>
+      )}
 
       <div className="flex-1 flex flex-col justify-center max-w-lg mx-auto w-full py-6">
         <AnimatePresence mode="wait">
@@ -103,16 +155,29 @@ export default function LearnPage() {
           )}
 
           {phase === "confidence" && (
-            <ConfidenceSelector key="confidence" onSelect={handleConfidence} />
+            <motion.div key="confidence" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              {isRecallMode && weakData && (
+                <div className="mx-4 mb-4 p-3 bg-warning/10 border border-warning/30 rounded-lg">
+                  <p className="text-sm font-display font-semibold text-foreground">
+                    🔄 Active Recall Mode
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Previous accuracy: {weakData.accuracy}%. Let's improve!
+                  </p>
+                </div>
+              )}
+              <ConfidenceSelector onSelect={handleConfidence} />
+            </motion.div>
           )}
 
-          {phase === "quiz" && quizQuestions[currentQ] && (
+          {phase === "quiz" && currentQuestion && session && (
             <QuizCard
-              key={`quiz-${currentQ}`}
-              question={quizQuestions[currentQ]}
-              current={currentQ}
-              total={quizQuestions.length}
+              key={`quiz-${questionIndex}`}
+              question={currentQuestion}
+              current={session.answers.length}
+              total={totalExpected}
               onAnswer={handleAnswer}
+              difficulty={session.difficulty}
             />
           )}
 
@@ -123,6 +188,7 @@ export default function LearnPage() {
               conceptName={concept.name}
               onPracticeAgain={handlePracticeAgain}
               onNext={() => navigate("/")}
+              isRecallMode={isRecallMode}
             />
           )}
         </AnimatePresence>

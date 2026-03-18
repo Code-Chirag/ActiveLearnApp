@@ -1,11 +1,13 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Brain } from "lucide-react";
 import { classLevels } from "@/data/seed";
-import { ClassLevel, Subject, Topic, Concept } from "@/data/types";
 import TopBar from "@/components/TopBar";
 import HierarchyCard from "@/components/HierarchyCard";
+import WeakConceptsBanner from "@/components/WeakConceptsBanner";
 import { useNavigate } from "react-router-dom";
+import { getWeakConcepts } from "@/services/activeRecall";
+import { WeakConcept } from "@/data/types";
 
 type Level = "class" | "subject" | "topic" | "concept";
 
@@ -19,6 +21,11 @@ interface NavState {
 export default function Dashboard() {
   const navigate = useNavigate();
   const [nav, setNav] = useState<NavState>({ level: "class" });
+  const [weakConcepts, setWeakConcepts] = useState<WeakConcept[]>([]);
+
+  useEffect(() => {
+    setWeakConcepts(getWeakConcepts());
+  }, []);
 
   const selectedClass = useMemo(
     () => classLevels.find((c) => c.id === nav.classId),
@@ -60,6 +67,11 @@ export default function Dashboard() {
       <TopBar xp={0} streak={0} />
 
       <div className="flex-1 flex flex-col p-4 max-w-lg mx-auto w-full">
+        {/* Weak concepts banner */}
+        {nav.level === "class" && weakConcepts.length > 0 && (
+          <WeakConceptsBanner concepts={weakConcepts} onStart={(id) => navigate(`/learn/${id}?recall=1`)} />
+        )}
+
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           {nav.level !== "class" && (

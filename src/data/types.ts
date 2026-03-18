@@ -26,7 +26,7 @@ export interface Concept {
   name: string;
   description: string;
   videoUrl: string;
-  videoDuration: number; // seconds
+  videoDuration: number;
   mastered: boolean;
 }
 
@@ -52,8 +52,10 @@ export interface UserProgress {
   questionsCorrect: number;
   currentDifficulty: Difficulty;
   weakAreas: string[];
+  incorrectQuestionIds: string[];
   xp: number;
   mastered: boolean;
+  accuracy: number;
 }
 
 export interface SessionResult {
@@ -63,4 +65,22 @@ export interface SessionResult {
   xpEarned: number;
   weakAreas: string[];
   accuracy: number;
+}
+
+export interface WeakConcept {
+  conceptId: string;
+  conceptName: string;
+  accuracy: number;
+  incorrectQuestionIds: string[];
+  lastAttempted: number; // timestamp
+}
+
+export interface QuizSession {
+  conceptId: string;
+  difficulty: Difficulty;
+  consecutiveCorrect: number;
+  consecutiveWrong: number;
+  answeredQuestionIds: string[];
+  answers: { questionId: string; correct: boolean }[];
+  isRecallMode: boolean;
 }
