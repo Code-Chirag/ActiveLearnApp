@@ -1,9 +1,4 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-}
+#root {\n  @apply min-h-screen w-full;\n}
 
 .logo {
   height: 6em;

@@ -2,6 +2,16 @@ import { ClassLevel, Question } from "./types";
 
 export const classLevels: ClassLevel[] = [
   {
+    id: "class-9",
+    name: "Class 9",
+    subjects: [],
+  },
+  {
+    id: "class-10",
+    name: "Class 10",
+    subjects: [],
+  },
+  {
     id: "class-11",
     name: "Class 11",
     subjects: [
@@ -90,7 +100,104 @@ export const classLevels: ClassLevel[] = [
           },
         ],
       },
+      {
+        id: "biology",
+        name: "Biology",
+        icon: "🧬",
+        topics: [
+          {
+            id: "cell-biology",
+            name: "Cell Biology",
+            concepts: [
+              {
+                id: "cell-structure",
+                name: "Cell Structure",
+                description: "Introduction to cell organelles, membranes, and cellular organization",
+                videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                videoDuration: 10,
+                mastered: false,
+              },
+              {
+                id: "biomolecules",
+                name: "Biomolecules",
+                description: "Overview of carbohydrates, proteins, lipids, and nucleic acids",
+                videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                videoDuration: 8,
+                mastered: false,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "english",
+        name: "English",
+        icon: "📚",
+        topics: [
+          {
+            id: "literature",
+            name: "Literature",
+            concepts: [
+              {
+                id: "poetry-basics",
+                name: "Poetry Basics",
+                description: "Understanding poetic devices, meter, and rhyme",
+                videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                videoDuration: 10,
+                mastered: false,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "pe",
+        name: "Physical Education",
+        icon: "🏃",
+        topics: [
+          {
+            id: "fitness",
+            name: "Fitness",
+            concepts: [
+              {
+                id: "training-methods",
+                name: "Training Methods",
+                description: "Various fitness training techniques and methods",
+                videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                videoDuration: 10,
+                mastered: false,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "computer-programming",
+        name: "Computer Programming",
+        icon: "💻",
+        topics: [
+          {
+            id: "python-basics",
+            name: "Python Basics",
+            concepts: [
+              {
+                id: "variables-datatypes",
+                name: "Variables & Data Types",
+                description: "Introduction to Python variables and data types",
+                videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+                videoDuration: 10,
+                mastered: false,
+              },
+            ],
+          },
+        ],
+      },
     ],
+  },
+  {
+    id: "class-12",
+    name: "Class 12",
+    subjects: [],
   },
 ];
 

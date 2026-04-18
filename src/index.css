@@ -6,27 +6,27 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 228 45% 97%;
+    --foreground: 226 42% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 226 42% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 226 42% 15%;
 
     --primary: 210 100% 50%;
     --primary-foreground: 0 0% 100%;
     --primary-shadow: 210 100% 40%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 228 35% 92%;
+    --secondary-foreground: 226 42% 15%;
 
-    --muted: 210 20% 94%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 228 32% 94%;
+    --muted-foreground: 220 18% 48%;
 
-    --accent: 210 40% 96%;
-    --accent-foreground: 222 47% 11%;
+    --accent: 228 38% 92%;
+    --accent-foreground: 226 42% 15%;
 
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
@@ -38,38 +38,38 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
+    --border: 228 28% 88%;
+    --input: 228 28% 88%;
     --ring: 210 100% 50%;
 
     --radius: 1rem;
     --inner-radius: calc(var(--radius) - 4px);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
+    --sidebar-background: 228 45% 95%;
+    --sidebar-foreground: 226 42% 15%;
+    --sidebar-primary: 210 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 32% 92%;
+    --sidebar-accent-foreground: 226 42% 15%;
+    --sidebar-border: 228 28% 88%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222 47% 6%;
+    --background: 227 35% 10%;
     --foreground: 210 40% 98%;
-    --card: 222 47% 9%;
+    --card: 227 30% 16%;
     --card-foreground: 210 40% 98%;
-    --popover: 222 47% 9%;
+    --popover: 227 30% 16%;
     --popover-foreground: 210 40% 98%;
     --primary: 210 100% 55%;
     --primary-foreground: 0 0% 100%;
     --primary-shadow: 210 100% 40%;
-    --secondary: 217 33% 17%;
+    --secondary: 224 24% 18%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 217 33% 17%;
+    --muted: 225 20% 20%;
+    --muted-foreground: 220 18% 72%;
+    --accent: 224 24% 18%;
     --accent-foreground: 210 40% 98%;
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
@@ -78,16 +78,16 @@
     --warning-foreground: 0 0% 100%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
+    --border: 224 18% 24%;
+    --input: 224 18% 24%;
     --ring: 213 27% 84%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-background: 227 32% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 210 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-accent: 224 24% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 224 18% 24%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -97,8 +97,26 @@
     @apply border-border;
   }
 
+  html {
+    overflow-x: hidden;
+  }
+
   body {
     @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at top left, rgba(99, 102, 241, 0.08), transparent 28%),
+      radial-gradient(circle at top right, rgba(244, 114, 182, 0.08), transparent 24%),
+      linear-gradient(180deg, #f8f9ff 0%, #eef2ff 100%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top left, rgba(99, 102, 241, 0.22), transparent 28%),
+      radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 24%),
+      linear-gradient(180deg, #111936 0%, #0e1428 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {

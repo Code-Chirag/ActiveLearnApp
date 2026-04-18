@@ -1,4 +1,6 @@
 import { useState, useCallback } from "react";
+import { useAuth } from "@/context/AuthContext";
+import { updateUserProgress, clearUserProgress } from "@/services/userProgress";
 import { UserProgress, ConfidenceLevel, Difficulty, SessionResult } from "@/data/types";
 import { evaluateConcept } from "@/services/activeRecall";
 

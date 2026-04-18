@@ -1,152 +1,192 @@
-import { useState, useCallback, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Brain } from "lucide-react";
-import { classLevels } from "@/data/seed";
-import TopBar from "@/components/TopBar";
-import HierarchyCard from "@/components/HierarchyCard";
-import WeakConceptsBanner from "@/components/WeakConceptsBanner";
+import { motion } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+
+import ContinueCard from "@/components/ContinueCard";
+import SubjectCard from "@/components/SubjectCard";
+import FocusTodaySection from "@/components/FocusTodaySection";
+import WeeklyStreakSection from "../components/WeeklyStreakSection";
+import BottomNav from "@/components/BottomNav";
+import { useDashboardData } from "@/hooks/useDashboardDataWithDB";
 import { useNavigate } from "react-router-dom";
-import { getWeakConcepts } from "@/services/activeRecall";
-import { WeakConcept } from "@/data/types";
+import { useAuth } from "@/context/AuthContext";
+import { fetchSubjectFocusToday, SubjectFocusToday } from "@/services/api";
 
-type Level = "class" | "subject" | "topic" | "concept";
-
-interface NavState {
-  level: Level;
-  classId?: string;
-  subjectId?: string;
-  topicId?: string;
-}
+const DAILY_TOPIC_GOAL = 3;
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const [nav, setNav] = useState<NavState>({ level: "class" });
-  const [weakConcepts, setWeakConcepts] = useState<WeakConcept[]>([]);
+  const { user } = useAuth();
+  const [focusSubjectSlug, setFocusSubjectSlug] = useState<string | null>(null);
+  const [focusData, setFocusData] = useState<SubjectFocusToday | null>(null);
+  const [isFocusLoading, setIsFocusLoading] = useState(false);
+  const { streak, totalXp, lastConceptData, subjects } = useDashboardData();
+
+  const allSubjects = subjects ?? [];
 
   useEffect(() => {
-    setWeakConcepts(getWeakConcepts());
-  }, []);
+    if (!allSubjects.length) {
+      setFocusSubjectSlug(null);
+      setFocusData(null);
+      return;
+    }
 
-  const selectedClass = useMemo(
-    () => classLevels.find((c) => c.id === nav.classId),
-    [nav.classId]
-  );
-  const selectedSubject = useMemo(
-    () => selectedClass?.subjects.find((s) => s.id === nav.subjectId),
-    [selectedClass, nav.subjectId]
-  );
-  const selectedTopic = useMemo(
-    () => selectedSubject?.topics.find((t) => t.id === nav.topicId),
-    [selectedSubject, nav.topicId]
-  );
+    if (!focusSubjectSlug || !allSubjects.some((s) => s.id === focusSubjectSlug)) {
+      setFocusSubjectSlug(allSubjects[0].id);
+    }
+  }, [allSubjects, focusSubjectSlug]);
 
-  const goBack = useCallback(() => {
-    if (nav.level === "subject") setNav({ level: "class" });
-    else if (nav.level === "topic") setNav({ level: "subject", classId: nav.classId });
-    else if (nav.level === "concept") setNav({ level: "topic", classId: nav.classId, subjectId: nav.subjectId });
-  }, [nav]);
+  useEffect(() => {
+    if (!user?.id || !focusSubjectSlug) {
+      setFocusData(null);
+      return;
+    }
 
-  const title = nav.level === "class"
-    ? "Choose your Class"
-    : nav.level === "subject"
-      ? selectedClass?.name
-      : nav.level === "topic"
-        ? selectedSubject?.name
-        : selectedTopic?.name;
+    let cancelled = false;
+    setIsFocusLoading(true);
 
-  const subtitle = nav.level === "subject"
-    ? "Select a subject"
-    : nav.level === "topic"
-      ? "Select a topic"
-      : nav.level === "concept"
-        ? "Start learning"
-        : undefined;
+    fetchSubjectFocusToday(user.id, focusSubjectSlug, {
+      dailyGoal: DAILY_TOPIC_GOAL,
+      activeSubjectsCount: allSubjects.length,
+    })
+      .then((result) => {
+        if (!cancelled) setFocusData(result);
+      })
+      .catch((error) => {
+        console.error("[Dashboard] fetchSubjectFocusToday", error);
+        if (!cancelled) setFocusData(null);
+      })
+      .finally(() => {
+        if (!cancelled) setIsFocusLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, focusSubjectSlug, allSubjects.length]);
+
+  const selectedSubjectName = useMemo(() => {
+    if (!focusSubjectSlug) return "Subject";
+    return allSubjects.find((subject) => subject.id === focusSubjectSlug)?.name ?? "Subject";
+  }, [allSubjects, focusSubjectSlug]);
+
+  const handleContinue = () => { /* track event */ };
+
+  const handleSubjectClick = (subjectSlug: string) => {
+    navigate(`/learn/subject/${subjectSlug}?mode=quiz`);
+  };
+
+  const handleLearnNew = () => {
+    if (!focusData?.learnNewConcept) return;
+    navigate(`/learn/${focusData.subjectSlug}/${focusData.learnNewConcept.chapterSlug}/content`, {
+      state: {
+        intent: "learn-new",
+        chapterId: focusData.learnNewConcept.chapterId,
+      },
+    });
+  };
+
+  const handleActiveRecall = () => {
+    if (!focusData?.activeRecall) return;
+    navigate(`/learn/${focusData.subjectSlug}/${focusData.activeRecall.chapterSlug}/quiz`, {
+      state: {
+        intent: "active-recall",
+        chapterId: focusData.activeRecall.chapterId,
+      },
+    });
+  };
 
   return (
-    <div className="min-h-svh bg-background flex flex-col">
-      <TopBar xp={0} streak={0} />
+    <div className="min-h-svh bg-gradient-to-b from-indigo-50 via-purple-50 to-pink-50 flex flex-col relative pb-[100px]">
 
-      <div className="flex-1 flex flex-col p-4 max-w-lg mx-auto w-full">
-        {/* Weak concepts banner */}
-        {nav.level === "class" && weakConcepts.length > 0 && (
-          <WeakConceptsBanner concepts={weakConcepts} onStart={(id) => navigate(`/learn/${id}?recall=1`)} />
-        )}
+      <div className="flex-1 flex flex-col px-4 py-6 w-full max-w-5xl mx-auto space-y-6 lg:px-6 lg:py-8">
 
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-          {nav.level !== "class" && (
-            <button onClick={goBack} className="p-2 -ml-2 rounded-lg hover:bg-muted">
-              <ArrowLeft className="w-5 h-5 text-foreground" />
-            </button>
-          )}
-          <div>
-            <h1 className="text-2xl font-display font-bold text-foreground">{title}</h1>
-            {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
+        {/* Continue Learning — only renders when there is an active session */}
+        {lastConceptData ? (
+          <div className="mt-2 mb-2">
+            <ContinueCard
+              topicId={lastConceptData.id}
+              conceptName={lastConceptData.name}
+              subjectPath={lastConceptData.path}
+              progress={lastConceptData.progress}
+              onContinue={handleContinue}
+            />
           </div>
+        ) : null}
+
+        {/* Subjects */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.35 }}
+        >
+          <FocusTodaySection
+            subjectOptions={allSubjects.map((subject) => ({ id: subject.id, name: subject.name }))}
+            selectedSubjectId={focusSubjectSlug}
+            onSelectSubject={setFocusSubjectSlug}
+            subjectName={selectedSubjectName}
+            focusData={focusData}
+            isLoading={isFocusLoading}
+            onLearnNew={handleLearnNew}
+            onActiveRecall={handleActiveRecall}
+          />
+        </motion.div>
+
+        {/* Subjects */}
+        <div>
+          <div className="flex items-center justify-between mb-4">
+            <motion.h2
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="text-2xl sm:text-3xl font-display font-black flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-indigo-900 to-purple-900 bg-clip-text text-transparent drop-shadow-xl"
+            >
+              Your Subjects
+              <span className="text-xs bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full font-mono font-bold shadow-lg">
+                Class 11
+              </span>
+            </motion.h2>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="overflow-x-auto overflow-y-hidden pb-2 [scrollbar-width:none]"
+            style={{
+              WebkitOverflowScrolling: "touch",
+              scrollBehavior: "smooth",
+              msOverflowStyle: "none",
+            }}
+          >
+            <div className="flex w-max gap-4 md:gap-4.5 xl:gap-5 pr-3 md:pr-4">
+              {allSubjects.map((subject, i) => (
+                <motion.div
+                  key={subject.id}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                  className="flex-shrink-0 w-48 md:w-[15.5rem] xl:w-64"
+                >
+                  <SubjectCard
+                    {...subject}
+                    onClick={() => handleSubjectClick(subject.id)}
+                    index={i}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
-        {/* Content */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={nav.level + (nav.classId || "") + (nav.subjectId || "") + (nav.topicId || "")}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.25 }}
-            className="space-y-3"
-          >
-            {nav.level === "class" &&
-              classLevels.map((cl, i) => (
-                <HierarchyCard
-                  key={cl.id}
-                  icon="📚"
-                  title={cl.name}
-                  subtitle={`${cl.subjects.length} subjects`}
-                  index={i}
-                  onClick={() => setNav({ level: "subject", classId: cl.id })}
-                />
-              ))}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.35 }}
+        >
+          <WeeklyStreakSection streak={streak} totalXp={totalXp} />
+        </motion.div>
 
-            {nav.level === "subject" &&
-              selectedClass?.subjects.map((sub, i) => (
-                <HierarchyCard
-                  key={sub.id}
-                  icon={sub.icon}
-                  title={sub.name}
-                  subtitle={`${sub.topics.length} topics`}
-                  index={i}
-                  onClick={() => setNav({ level: "topic", classId: nav.classId, subjectId: sub.id })}
-                />
-              ))}
-
-            {nav.level === "topic" &&
-              selectedSubject?.topics.map((topic, i) => (
-                <HierarchyCard
-                  key={topic.id}
-                  title={topic.name}
-                  subtitle={`${topic.concepts.length} concepts`}
-                  index={i}
-                  onClick={() =>
-                    setNav({ level: "concept", classId: nav.classId, subjectId: nav.subjectId, topicId: topic.id })
-                  }
-                />
-              ))}
-
-            {nav.level === "concept" &&
-              selectedTopic?.concepts.map((concept, i) => (
-                <HierarchyCard
-                  key={concept.id}
-                  title={concept.name}
-                  subtitle={concept.description}
-                  index={i}
-                  variant="concept"
-                  mastered={concept.mastered}
-                  onClick={() => navigate(`/learn/${concept.id}`)}
-                />
-              ))}
-          </motion.div>
-        </AnimatePresence>
       </div>
+
+      <BottomNav />
     </div>
   );
 }

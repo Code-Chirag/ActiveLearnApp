@@ -1,0 +1,3944 @@
+{
+  "periodic-table": {
+    "topic": "Periodic Table",
+    "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+    "videoDuration": 8,
+    "description": "Practice periodic classification, trends, configurations, and periodic reasoning through an adaptive chemistry drill.",
+    "questions": {
+      "easy": [
+        {
+          "id": "periodic-table-easy-1",
+          "question": "What is the atomic number of Hydrogen?",
+          "options": [
+            "1",
+            "4",
+            "2",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hydrogen has atomic number 1.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-18",
+          "question": "What is the chemical symbol for Hydrogen?",
+          "options": [
+            "Be",
+            "H",
+            "He",
+            "Li"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hydrogen is represented by H.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-2",
+          "question": "What is the atomic number of Helium?",
+          "options": [
+            "4",
+            "5",
+            "2",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "Helium has atomic number 2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-19",
+          "question": "What is the chemical symbol for Helium?",
+          "options": [
+            "B",
+            "Be",
+            "Li",
+            "He"
+          ],
+          "correctIndex": 3,
+          "explanation": "Helium is represented by He.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-3",
+          "question": "What is the atomic number of Lithium?",
+          "options": [
+            "3",
+            "5",
+            "6",
+            "4"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lithium has atomic number 3.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-20",
+          "question": "What is the chemical symbol for Lithium?",
+          "options": [
+            "C",
+            "Li",
+            "B",
+            "Be"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lithium is represented by Li.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-4",
+          "question": "What is the atomic number of Beryllium?",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ],
+          "correctIndex": 2,
+          "explanation": "Beryllium has atomic number 4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-21",
+          "question": "What is the chemical symbol for Beryllium?",
+          "options": [
+            "N",
+            "C",
+            "B",
+            "Be"
+          ],
+          "correctIndex": 3,
+          "explanation": "Beryllium is represented by Be.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-5",
+          "question": "What is the atomic number of Boron?",
+          "options": [
+            "5",
+            "7",
+            "6",
+            "8"
+          ],
+          "correctIndex": 0,
+          "explanation": "Boron has atomic number 5.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-22",
+          "question": "What is the chemical symbol for Boron?",
+          "options": [
+            "N",
+            "B",
+            "C",
+            "O"
+          ],
+          "correctIndex": 1,
+          "explanation": "Boron is represented by B.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-6",
+          "question": "What is the atomic number of Carbon?",
+          "options": [
+            "9",
+            "8",
+            "6",
+            "7"
+          ],
+          "correctIndex": 2,
+          "explanation": "Carbon has atomic number 6.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-23",
+          "question": "What is the chemical symbol for Carbon?",
+          "options": [
+            "H",
+            "Li",
+            "He",
+            "C"
+          ],
+          "correctIndex": 3,
+          "explanation": "Carbon is represented by C.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-7",
+          "question": "What is the atomic number of Nitrogen?",
+          "options": [
+            "7",
+            "10",
+            "9",
+            "8"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nitrogen has atomic number 7.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-24",
+          "question": "What is the chemical symbol for Nitrogen?",
+          "options": [
+            "Li",
+            "N",
+            "Be",
+            "He"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nitrogen is represented by N.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-8",
+          "question": "What is the atomic number of Oxygen?",
+          "options": [
+            "9",
+            "11",
+            "8",
+            "10"
+          ],
+          "correctIndex": 2,
+          "explanation": "Oxygen has atomic number 8.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-25",
+          "question": "What is the chemical symbol for Oxygen?",
+          "options": [
+            "Be",
+            "Li",
+            "B",
+            "O"
+          ],
+          "correctIndex": 3,
+          "explanation": "Oxygen is represented by O.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-9",
+          "question": "What is the atomic number of Sodium?",
+          "options": [
+            "11",
+            "14",
+            "12",
+            "13"
+          ],
+          "correctIndex": 0,
+          "explanation": "Sodium has atomic number 11.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-26",
+          "question": "What is the chemical symbol for Sodium?",
+          "options": [
+            "B",
+            "Na",
+            "Be",
+            "C"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sodium is represented by Na.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-10",
+          "question": "What is the atomic number of Magnesium?",
+          "options": [
+            "13",
+            "15",
+            "12",
+            "14"
+          ],
+          "correctIndex": 2,
+          "explanation": "Magnesium has atomic number 12.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-27",
+          "question": "What is the chemical symbol for Magnesium?",
+          "options": [
+            "N",
+            "C",
+            "B",
+            "Mg"
+          ],
+          "correctIndex": 3,
+          "explanation": "Magnesium is represented by Mg.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-11",
+          "question": "What is the atomic number of Aluminium?",
+          "options": [
+            "13",
+            "15",
+            "16",
+            "14"
+          ],
+          "correctIndex": 0,
+          "explanation": "Aluminium has atomic number 13.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-28",
+          "question": "What is the chemical symbol for Aluminium?",
+          "options": [
+            "H",
+            "Al",
+            "Li",
+            "He"
+          ],
+          "correctIndex": 1,
+          "explanation": "Aluminium is represented by Al.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-12",
+          "question": "What is the atomic number of Silicon?",
+          "options": [
+            "15",
+            "17",
+            "14",
+            "16"
+          ],
+          "correctIndex": 2,
+          "explanation": "Silicon has atomic number 14.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-29",
+          "question": "What is the chemical symbol for Silicon?",
+          "options": [
+            "Be",
+            "He",
+            "Li",
+            "Si"
+          ],
+          "correctIndex": 3,
+          "explanation": "Silicon is represented by Si.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-13",
+          "question": "What is the atomic number of Phosphorus?",
+          "options": [
+            "15",
+            "18",
+            "16",
+            "17"
+          ],
+          "correctIndex": 0,
+          "explanation": "Phosphorus has atomic number 15.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-30",
+          "question": "What is the chemical symbol for Phosphorus?",
+          "options": [
+            "Be",
+            "P",
+            "Li",
+            "B"
+          ],
+          "correctIndex": 1,
+          "explanation": "Phosphorus is represented by P.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-14",
+          "question": "What is the atomic number of Sulfur?",
+          "options": [
+            "18",
+            "19",
+            "16",
+            "17"
+          ],
+          "correctIndex": 2,
+          "explanation": "Sulfur has atomic number 16.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-31",
+          "question": "What is the chemical symbol for Sulfur?",
+          "options": [
+            "C",
+            "B",
+            "Be",
+            "S"
+          ],
+          "correctIndex": 3,
+          "explanation": "Sulfur is represented by S.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-15",
+          "question": "What is the atomic number of Chlorine?",
+          "options": [
+            "17",
+            "18",
+            "20",
+            "19"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chlorine has atomic number 17.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-32",
+          "question": "What is the chemical symbol for Chlorine?",
+          "options": [
+            "C",
+            "Cl",
+            "N",
+            "B"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chlorine is represented by Cl.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-16",
+          "question": "What is the atomic number of Potassium?",
+          "options": [
+            "21",
+            "20",
+            "19",
+            "22"
+          ],
+          "correctIndex": 2,
+          "explanation": "Potassium has atomic number 19.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-33",
+          "question": "What is the chemical symbol for Potassium?",
+          "options": [
+            "Li",
+            "H",
+            "He",
+            "K"
+          ],
+          "correctIndex": 3,
+          "explanation": "Potassium is represented by K.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-17",
+          "question": "What is the atomic number of Calcium?",
+          "options": [
+            "20",
+            "22",
+            "21",
+            "23"
+          ],
+          "correctIndex": 0,
+          "explanation": "Calcium has atomic number 20.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "periodic-table-easy-34",
+          "question": "What is the chemical symbol for Calcium?",
+          "options": [
+            "Be",
+            "Ca",
+            "Li",
+            "He"
+          ],
+          "correctIndex": 1,
+          "explanation": "Calcium is represented by Ca.",
+          "difficulty": "easy"
+        }
+      ],
+      "medium": [
+        {
+          "id": "periodic-table-medium-1",
+          "question": "Which group does Hydrogen belong to?",
+          "options": [
+            "Group 15",
+            "Group 17",
+            "Group 1",
+            "Group 16"
+          ],
+          "correctIndex": 2,
+          "explanation": "Hydrogen is placed in Group 1.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-2",
+          "question": "Which group does Helium belong to?",
+          "options": [
+            "Group 15",
+            "Group 17",
+            "Group 16",
+            "Group 18"
+          ],
+          "correctIndex": 3,
+          "explanation": "Helium is placed in Group 18.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-3",
+          "question": "Which group does Lithium belong to?",
+          "options": [
+            "Group 1",
+            "Group 17",
+            "Group 16",
+            "Group 15"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lithium is placed in Group 1.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-4",
+          "question": "Which group does Beryllium belong to?",
+          "options": [
+            "Group 16",
+            "Group 2",
+            "Group 17",
+            "Group 15"
+          ],
+          "correctIndex": 1,
+          "explanation": "Beryllium is placed in Group 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-5",
+          "question": "Which group does Boron belong to?",
+          "options": [
+            "Group 15",
+            "Group 17",
+            "Group 13",
+            "Group 16"
+          ],
+          "correctIndex": 2,
+          "explanation": "Boron is placed in Group 13.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-6",
+          "question": "Which group does Carbon belong to?",
+          "options": [
+            "Group 15",
+            "Group 17",
+            "Group 16",
+            "Group 14"
+          ],
+          "correctIndex": 3,
+          "explanation": "Carbon is placed in Group 14.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-7",
+          "question": "Which group does Nitrogen belong to?",
+          "options": [
+            "Group 15",
+            "Group 16",
+            "Group 17",
+            "Group 14"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nitrogen is placed in Group 15.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-8",
+          "question": "Which group does Oxygen belong to?",
+          "options": [
+            "Group 15",
+            "Group 16",
+            "Group 17",
+            "Group 14"
+          ],
+          "correctIndex": 1,
+          "explanation": "Oxygen is placed in Group 16.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-9",
+          "question": "Which group does Sodium belong to?",
+          "options": [
+            "Group 17",
+            "Group 15",
+            "Group 1",
+            "Group 16"
+          ],
+          "correctIndex": 2,
+          "explanation": "Sodium is placed in Group 1.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-10",
+          "question": "Which group does Magnesium belong to?",
+          "options": [
+            "Group 15",
+            "Group 17",
+            "Group 16",
+            "Group 2"
+          ],
+          "correctIndex": 3,
+          "explanation": "Magnesium is placed in Group 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-11",
+          "question": "Which group does Aluminium belong to?",
+          "options": [
+            "Group 13",
+            "Group 17",
+            "Group 16",
+            "Group 15"
+          ],
+          "correctIndex": 0,
+          "explanation": "Aluminium is placed in Group 13.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-12",
+          "question": "Which period contains Beryllium?",
+          "options": [
+            "Period 1",
+            "Period 2",
+            "Period 4",
+            "Period 3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Beryllium is found in Period 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-13",
+          "question": "Which period contains Boron?",
+          "options": [
+            "Period 3",
+            "Period 1",
+            "Period 2",
+            "Period 4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Boron is found in Period 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-14",
+          "question": "Which period contains Carbon?",
+          "options": [
+            "Period 1",
+            "Period 3",
+            "Period 4",
+            "Period 2"
+          ],
+          "correctIndex": 3,
+          "explanation": "Carbon is found in Period 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-15",
+          "question": "Which period contains Nitrogen?",
+          "options": [
+            "Period 2",
+            "Period 4",
+            "Period 1",
+            "Period 3"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nitrogen is found in Period 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-16",
+          "question": "Which period contains Oxygen?",
+          "options": [
+            "Period 4",
+            "Period 2",
+            "Period 1",
+            "Period 3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Oxygen is found in Period 2.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-17",
+          "question": "Which period contains Sodium?",
+          "options": [
+            "Period 2",
+            "Period 1",
+            "Period 3",
+            "Period 4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Sodium is found in Period 3.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-18",
+          "question": "Which period contains Magnesium?",
+          "options": [
+            "Period 1",
+            "Period 2",
+            "Period 4",
+            "Period 3"
+          ],
+          "correctIndex": 3,
+          "explanation": "Magnesium is found in Period 3.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-19",
+          "question": "Which period contains Aluminium?",
+          "options": [
+            "Period 3",
+            "Period 1",
+            "Period 4",
+            "Period 2"
+          ],
+          "correctIndex": 0,
+          "explanation": "Aluminium is found in Period 3.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-20",
+          "question": "Which period contains Silicon?",
+          "options": [
+            "Period 4",
+            "Period 3",
+            "Period 1",
+            "Period 2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Silicon is found in Period 3.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-21",
+          "question": "Which period contains Phosphorus?",
+          "options": [
+            "Period 2",
+            "Period 1",
+            "Period 3",
+            "Period 4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Phosphorus is found in Period 3.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-22",
+          "question": "Which period contains Sulfur?",
+          "options": [
+            "Period 2",
+            "Period 1",
+            "Period 4",
+            "Period 3"
+          ],
+          "correctIndex": 3,
+          "explanation": "Sulfur is found in Period 3.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-23",
+          "question": "How is Nitrogen best classified?",
+          "options": [
+            "non-metal",
+            "halogen",
+            "metalloid",
+            "metal"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nitrogen is a non-metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-24",
+          "question": "How is Oxygen best classified?",
+          "options": [
+            "metalloid",
+            "non-metal",
+            "halogen",
+            "metal"
+          ],
+          "correctIndex": 1,
+          "explanation": "Oxygen is a non-metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-25",
+          "question": "How is Sodium best classified?",
+          "options": [
+            "metalloid",
+            "metal",
+            "alkali metal",
+            "halogen"
+          ],
+          "correctIndex": 2,
+          "explanation": "Sodium is a alkali metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-26",
+          "question": "How is Magnesium best classified?",
+          "options": [
+            "metal",
+            "halogen",
+            "metalloid",
+            "alkaline earth metal"
+          ],
+          "correctIndex": 3,
+          "explanation": "Magnesium is a alkaline earth metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-27",
+          "question": "How is Aluminium best classified?",
+          "options": [
+            "metal",
+            "metalloid",
+            "halogen",
+            "alkaline earth metal"
+          ],
+          "correctIndex": 0,
+          "explanation": "Aluminium is a metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-28",
+          "question": "How is Silicon best classified?",
+          "options": [
+            "alkaline earth metal",
+            "metalloid",
+            "halogen",
+            "metal"
+          ],
+          "correctIndex": 1,
+          "explanation": "Silicon is a metalloid.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-29",
+          "question": "How is Phosphorus best classified?",
+          "options": [
+            "metalloid",
+            "metal",
+            "non-metal",
+            "halogen"
+          ],
+          "correctIndex": 2,
+          "explanation": "Phosphorus is a non-metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-30",
+          "question": "How is Sulfur best classified?",
+          "options": [
+            "metalloid",
+            "metal",
+            "halogen",
+            "non-metal"
+          ],
+          "correctIndex": 3,
+          "explanation": "Sulfur is a non-metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-31",
+          "question": "How is Chlorine best classified?",
+          "options": [
+            "halogen",
+            "metalloid",
+            "metal",
+            "alkaline earth metal"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chlorine is a halogen.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-32",
+          "question": "How is Potassium best classified?",
+          "options": [
+            "metal",
+            "alkali metal",
+            "halogen",
+            "metalloid"
+          ],
+          "correctIndex": 1,
+          "explanation": "Potassium is a alkali metal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "periodic-table-medium-33",
+          "question": "How is Calcium best classified?",
+          "options": [
+            "metal",
+            "halogen",
+            "alkaline earth metal",
+            "metalloid"
+          ],
+          "correctIndex": 2,
+          "explanation": "Calcium is a alkaline earth metal.",
+          "difficulty": "medium"
+        }
+      ],
+      "hard": [
+        {
+          "id": "periodic-table-hard-1",
+          "question": "Why is Aluminium lower than Magnesium in first ionization energy?",
+          "options": [
+            "It is in Group 18",
+            "It has no valence electrons.",
+            "It is a noble gas.",
+            "Its 3p electron is easier to remove."
+          ],
+          "correctIndex": 3,
+          "explanation": "Aluminium loses a higher-energy 3p electron.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-2",
+          "question": "Why is Aluminium lower than Magnesium in first ionization energy?",
+          "options": [
+            "Its 3p electron is easier to remove.",
+            "It has no valence electrons.",
+            "It is a noble gas.",
+            "It is in Group 18"
+          ],
+          "correctIndex": 0,
+          "explanation": "Aluminium loses a higher-energy 3p electron.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-3",
+          "question": "Why is Aluminium lower than Magnesium in first ionization energy?",
+          "options": [
+            "It has no valence electrons.",
+            "Its 3p electron is easier to remove.",
+            "It is a noble gas.",
+            "It is in Group 18"
+          ],
+          "correctIndex": 1,
+          "explanation": "Aluminium loses a higher-energy 3p electron.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-4",
+          "question": "Why is oxygen lower than nitrogen in first ionization energy?",
+          "options": [
+            "Nitrogen is metallic.",
+            "Nitrogen is larger",
+            "Paired-electron repulsion exists in oxygen.",
+            "Oxygen has no p electrons."
+          ],
+          "correctIndex": 2,
+          "explanation": "Oxygen has one paired p electron, making removal easier.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-5",
+          "question": "Why is oxygen lower than nitrogen in first ionization energy?",
+          "options": [
+            "Oxygen has no p electrons.",
+            "Nitrogen is metallic.",
+            "Nitrogen is larger",
+            "Paired-electron repulsion exists in oxygen."
+          ],
+          "correctIndex": 3,
+          "explanation": "Oxygen has one paired p electron, making removal easier.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-6",
+          "question": "Why is oxygen lower than nitrogen in first ionization energy?",
+          "options": [
+            "Paired-electron repulsion exists in oxygen.",
+            "Nitrogen is metallic.",
+            "Nitrogen is larger",
+            "Oxygen has no p electrons."
+          ],
+          "correctIndex": 0,
+          "explanation": "Oxygen has one paired p electron, making removal easier.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-7",
+          "question": "Which pair shows diagonal relationship?",
+          "options": [
+            "Sodium and Potassium",
+            "Lithium and Magnesium",
+            "Chlorine and Bromine",
+            "Beryllium and Boron"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lithium and Magnesium share a classic diagonal relationship.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-8",
+          "question": "Which pair shows diagonal relationship?",
+          "options": [
+            "Sodium and Potassium",
+            "Chlorine and Bromine",
+            "Lithium and Magnesium",
+            "Beryllium and Boron"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lithium and Magnesium share a classic diagonal relationship.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-9",
+          "question": "Which pair shows diagonal relationship?",
+          "options": [
+            "Beryllium and Boron",
+            "Sodium and Potassium",
+            "Chlorine and Bromine",
+            "Lithium and Magnesium"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lithium and Magnesium share a classic diagonal relationship.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-10",
+          "question": "Which pair has similar radii due to lanthanide contraction?",
+          "options": [
+            "Zirconium and Hafnium",
+            "Scandium and Yttrium",
+            "Titanium and Vanadium",
+            "Iron and Cobalt"
+          ],
+          "correctIndex": 0,
+          "explanation": "Lanthanide contraction makes Hf close in size to Zr.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-11",
+          "question": "Which pair has similar radii due to lanthanide contraction?",
+          "options": [
+            "Scandium and Yttrium",
+            "Zirconium and Hafnium",
+            "Iron and Cobalt",
+            "Titanium and Vanadium"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lanthanide contraction makes Hf close in size to Zr.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-12",
+          "question": "Which pair has similar radii due to lanthanide contraction?",
+          "options": [
+            "Titanium and Vanadium",
+            "Scandium and Yttrium",
+            "Zirconium and Hafnium",
+            "Iron and Cobalt"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lanthanide contraction makes Hf close in size to Zr.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-13",
+          "question": "Why are noble gases unreactive?",
+          "options": [
+            "They have weak nuclei",
+            "They lack electrons.",
+            "They are all metals.",
+            "They have filled valence shells."
+          ],
+          "correctIndex": 3,
+          "explanation": "A filled valence shell makes noble gases stable.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-14",
+          "question": "Why are noble gases unreactive?",
+          "options": [
+            "They have filled valence shells.",
+            "They are all metals.",
+            "They lack electrons.",
+            "They have weak nuclei"
+          ],
+          "correctIndex": 0,
+          "explanation": "A filled valence shell makes noble gases stable.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-15",
+          "question": "Why are noble gases unreactive?",
+          "options": [
+            "They are all metals.",
+            "They have filled valence shells.",
+            "They have weak nuclei",
+            "They lack electrons."
+          ],
+          "correctIndex": 1,
+          "explanation": "A filled valence shell makes noble gases stable.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-16",
+          "question": "Which has the greatest effective nuclear charge on valence electrons?",
+          "options": [
+            "Magnesium",
+            "Sodium",
+            "Chlorine",
+            "Aluminium"
+          ],
+          "correctIndex": 2,
+          "explanation": "Across Period 3, effective nuclear charge increases.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-17",
+          "question": "Which has the greatest effective nuclear charge on valence electrons?",
+          "options": [
+            "Aluminium",
+            "Sodium",
+            "Magnesium",
+            "Chlorine"
+          ],
+          "correctIndex": 3,
+          "explanation": "Across Period 3, effective nuclear charge increases.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-18",
+          "question": "Which has the greatest effective nuclear charge on valence electrons?",
+          "options": [
+            "Chlorine",
+            "Sodium",
+            "Aluminium",
+            "Magnesium"
+          ],
+          "correctIndex": 0,
+          "explanation": "Across Period 3, effective nuclear charge increases.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-19",
+          "question": "Which element has the strongest shielding here?",
+          "options": [
+            "Beryllium",
+            "Potassium",
+            "Lithium",
+            "Boron"
+          ],
+          "correctIndex": 1,
+          "explanation": "Potassium has the most inner shells causing shielding.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-20",
+          "question": "Which element has the strongest shielding here?",
+          "options": [
+            "Beryllium",
+            "Lithium",
+            "Potassium",
+            "Boron"
+          ],
+          "correctIndex": 2,
+          "explanation": "Potassium has the most inner shells causing shielding.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-21",
+          "question": "Which element has the strongest shielding here?",
+          "options": [
+            "Boron",
+            "Lithium",
+            "Beryllium",
+            "Potassium"
+          ],
+          "correctIndex": 3,
+          "explanation": "Potassium has the most inner shells causing shielding.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-22",
+          "question": "Why do halogens have high electron affinity?",
+          "options": [
+            "They need one electron to complete the shell.",
+            "They already have complete octets.",
+            "They are highly metallic.",
+            "They are noble gases"
+          ],
+          "correctIndex": 0,
+          "explanation": "Halogens strongly attract one more electron.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-23",
+          "question": "Why do halogens have high electron affinity?",
+          "options": [
+            "They already have complete octets.",
+            "They need one electron to complete the shell.",
+            "They are noble gases",
+            "They are highly metallic."
+          ],
+          "correctIndex": 1,
+          "explanation": "Halogens strongly attract one more electron.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-24",
+          "question": "Why do halogens have high electron affinity?",
+          "options": [
+            "They are highly metallic.",
+            "They already have complete octets.",
+            "They need one electron to complete the shell.",
+            "They are noble gases"
+          ],
+          "correctIndex": 2,
+          "explanation": "Halogens strongly attract one more electron.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-25",
+          "question": "Which Group 2 element has highest first ionization enthalpy?",
+          "options": [
+            "Strontium",
+            "Magnesium",
+            "Calcium",
+            "Beryllium"
+          ],
+          "correctIndex": 3,
+          "explanation": "Beryllium is the smallest Group 2 element.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-26",
+          "question": "Which Group 2 element has highest first ionization enthalpy?",
+          "options": [
+            "Beryllium",
+            "Magnesium",
+            "Strontium",
+            "Calcium"
+          ],
+          "correctIndex": 0,
+          "explanation": "Beryllium is the smallest Group 2 element.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-27",
+          "question": "Which Group 2 element has highest first ionization enthalpy?",
+          "options": [
+            "Calcium",
+            "Beryllium",
+            "Magnesium",
+            "Strontium"
+          ],
+          "correctIndex": 1,
+          "explanation": "Beryllium is the smallest Group 2 element.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-28",
+          "question": "Which property decreases across a period?",
+          "options": [
+            "Electronegativity",
+            "Ionization energy",
+            "Atomic radius",
+            "Effective nuclear charge"
+          ],
+          "correctIndex": 2,
+          "explanation": "Atomic radius decreases left to right.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-29",
+          "question": "Which property decreases across a period?",
+          "options": [
+            "Ionization energy",
+            "Effective nuclear charge",
+            "Electronegativity",
+            "Atomic radius"
+          ],
+          "correctIndex": 3,
+          "explanation": "Atomic radius decreases left to right.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-30",
+          "question": "Which property decreases across a period?",
+          "options": [
+            "Atomic radius",
+            "Effective nuclear charge",
+            "Electronegativity",
+            "Ionization energy"
+          ],
+          "correctIndex": 0,
+          "explanation": "Atomic radius decreases left to right.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-31",
+          "question": "Which species is smallest among isoelectronic ions?",
+          "options": [
+            "Na+",
+            "Mg2+",
+            "Ne",
+            "F-"
+          ],
+          "correctIndex": 1,
+          "explanation": "Higher nuclear charge gives smaller radius in isoelectronic species.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-32",
+          "question": "Which species is smallest among isoelectronic ions?",
+          "options": [
+            "Na+",
+            "F-",
+            "Mg2+",
+            "Ne"
+          ],
+          "correctIndex": 2,
+          "explanation": "Higher nuclear charge gives smaller radius in isoelectronic species.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "periodic-table-hard-33",
+          "question": "Which species is smallest among isoelectronic ions?",
+          "options": [
+            "F-",
+            "Ne",
+            "Na+",
+            "Mg2+"
+          ],
+          "correctIndex": 3,
+          "explanation": "Higher nuclear charge gives smaller radius in isoelectronic species.",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  },
+  "chemical-bonding": {
+    "topic": "Chemical Bonding",
+    "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+    "videoDuration": 9,
+    "description": "Build bonding intuition from ionic and covalent basics to VSEPR, polarity, resonance, and molecular orbital ideas.",
+    "questions": {
+      "easy": [
+        {
+          "id": "chemical-bonding-easy-1",
+          "question": "What type of bonding is predominant in NaCl?",
+          "options": [
+            "ionic",
+            "coordinate",
+            "metallic",
+            "covalent"
+          ],
+          "correctIndex": 0,
+          "explanation": "NaCl is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-18",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "CO2",
+            "NaCl",
+            "H2O",
+            "CH4"
+          ],
+          "correctIndex": 1,
+          "explanation": "NaCl best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-2",
+          "question": "What type of bonding is predominant in KBr?",
+          "options": [
+            "covalent",
+            "coordinate",
+            "ionic",
+            "metallic"
+          ],
+          "correctIndex": 2,
+          "explanation": "KBr is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-19",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "NH3",
+            "CH4",
+            "CO2",
+            "KBr"
+          ],
+          "correctIndex": 3,
+          "explanation": "KBr best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-3",
+          "question": "What type of bonding is predominant in MgO?",
+          "options": [
+            "ionic",
+            "covalent",
+            "coordinate",
+            "metallic"
+          ],
+          "correctIndex": 0,
+          "explanation": "MgO is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-20",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "NH3",
+            "MgO",
+            "HCl",
+            "CH4"
+          ],
+          "correctIndex": 1,
+          "explanation": "MgO best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-4",
+          "question": "What type of bonding is predominant in CaF2?",
+          "options": [
+            "metallic",
+            "covalent",
+            "ionic",
+            "coordinate"
+          ],
+          "correctIndex": 2,
+          "explanation": "CaF2 is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-21",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "O2",
+            "NH3",
+            "HCl",
+            "CaF2"
+          ],
+          "correctIndex": 3,
+          "explanation": "CaF2 best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-5",
+          "question": "What type of bonding is predominant in Al2O3?",
+          "options": [
+            "ionic",
+            "coordinate",
+            "metallic",
+            "covalent"
+          ],
+          "correctIndex": 0,
+          "explanation": "Al2O3 is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-22",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "CH4",
+            "Al2O3",
+            "H2O",
+            "CO2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Al2O3 best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-6",
+          "question": "What type of bonding is predominant in H2O?",
+          "options": [
+            "ionic",
+            "hydrogen",
+            "covalent",
+            "metallic"
+          ],
+          "correctIndex": 2,
+          "explanation": "H2O is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-23",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "CaF2",
+            "MgO",
+            "KBr",
+            "H2O"
+          ],
+          "correctIndex": 3,
+          "explanation": "H2O best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-7",
+          "question": "What type of bonding is predominant in CO2?",
+          "options": [
+            "covalent",
+            "metallic",
+            "hydrogen",
+            "ionic"
+          ],
+          "correctIndex": 0,
+          "explanation": "CO2 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-24",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "Al2O3",
+            "CO2",
+            "CaF2",
+            "MgO"
+          ],
+          "correctIndex": 1,
+          "explanation": "CO2 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-8",
+          "question": "What type of bonding is predominant in CH4?",
+          "options": [
+            "ionic",
+            "metallic",
+            "covalent",
+            "hydrogen"
+          ],
+          "correctIndex": 2,
+          "explanation": "CH4 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-25",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "Al2O3",
+            "CaF2",
+            "LiF",
+            "CH4"
+          ],
+          "correctIndex": 3,
+          "explanation": "CH4 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-9",
+          "question": "What type of bonding is predominant in NH3?",
+          "options": [
+            "covalent",
+            "metallic",
+            "ionic",
+            "hydrogen"
+          ],
+          "correctIndex": 0,
+          "explanation": "NH3 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-26",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "KBr",
+            "NH3",
+            "NaCl",
+            "MgO"
+          ],
+          "correctIndex": 1,
+          "explanation": "NH3 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-10",
+          "question": "What type of bonding is predominant in HCl?",
+          "options": [
+            "ionic",
+            "hydrogen",
+            "covalent",
+            "metallic"
+          ],
+          "correctIndex": 2,
+          "explanation": "HCl is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-27",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "CaF2",
+            "MgO",
+            "KBr",
+            "HCl"
+          ],
+          "correctIndex": 3,
+          "explanation": "HCl best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-11",
+          "question": "What type of bonding is predominant in O2?",
+          "options": [
+            "covalent",
+            "ionic",
+            "hydrogen",
+            "metallic"
+          ],
+          "correctIndex": 0,
+          "explanation": "O2 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-28",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "Al2O3",
+            "O2",
+            "CaF2",
+            "MgO"
+          ],
+          "correctIndex": 1,
+          "explanation": "O2 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-12",
+          "question": "What type of bonding is predominant in N2?",
+          "options": [
+            "ionic",
+            "hydrogen",
+            "covalent",
+            "metallic"
+          ],
+          "correctIndex": 2,
+          "explanation": "N2 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-29",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "Al2O3",
+            "CaF2",
+            "LiF",
+            "N2"
+          ],
+          "correctIndex": 3,
+          "explanation": "N2 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-13",
+          "question": "What type of bonding is predominant in LiF?",
+          "options": [
+            "ionic",
+            "metallic",
+            "covalent",
+            "coordinate"
+          ],
+          "correctIndex": 0,
+          "explanation": "LiF is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-30",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "CH4",
+            "LiF",
+            "CO2",
+            "H2O"
+          ],
+          "correctIndex": 1,
+          "explanation": "LiF best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-14",
+          "question": "What type of bonding is predominant in Na2O?",
+          "options": [
+            "metallic",
+            "coordinate",
+            "ionic",
+            "covalent"
+          ],
+          "correctIndex": 2,
+          "explanation": "Na2O is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-31",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "CO2",
+            "NH3",
+            "CH4",
+            "Na2O"
+          ],
+          "correctIndex": 3,
+          "explanation": "Na2O best matches ionic bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-15",
+          "question": "What type of bonding is predominant in SO2?",
+          "options": [
+            "covalent",
+            "hydrogen",
+            "metallic",
+            "ionic"
+          ],
+          "correctIndex": 0,
+          "explanation": "SO2 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-32",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "CaF2",
+            "SO2",
+            "Al2O3",
+            "MgO"
+          ],
+          "correctIndex": 1,
+          "explanation": "SO2 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-16",
+          "question": "What type of bonding is predominant in PCl3?",
+          "options": [
+            "ionic",
+            "hydrogen",
+            "covalent",
+            "metallic"
+          ],
+          "correctIndex": 2,
+          "explanation": "PCl3 is mainly covalent.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-33",
+          "question": "Which of these is mainly covalent?",
+          "options": [
+            "LiF",
+            "CaF2",
+            "Al2O3",
+            "PCl3"
+          ],
+          "correctIndex": 3,
+          "explanation": "PCl3 best matches covalent bonding.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-17",
+          "question": "What type of bonding is predominant in CaCl2?",
+          "options": [
+            "ionic",
+            "metallic",
+            "covalent",
+            "coordinate"
+          ],
+          "correctIndex": 0,
+          "explanation": "CaCl2 is mainly ionic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "chemical-bonding-easy-34",
+          "question": "Which of these is mainly ionic?",
+          "options": [
+            "CH4",
+            "CaCl2",
+            "CO2",
+            "H2O"
+          ],
+          "correctIndex": 1,
+          "explanation": "CaCl2 best matches ionic bonding.",
+          "difficulty": "easy"
+        }
+      ],
+      "medium": [
+        {
+          "id": "chemical-bonding-medium-1",
+          "question": "What is the molecular shape of methane (CH4)?",
+          "options": [
+            "Trigonal planar",
+            "Linear",
+            "Tetrahedral",
+            "Bent"
+          ],
+          "correctIndex": 2,
+          "explanation": "Methane is tetrahedral.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-2",
+          "question": "What is the molecular shape of methane (CH4)?",
+          "options": [
+            "Linear",
+            "Trigonal planar",
+            "Bent",
+            "Tetrahedral"
+          ],
+          "correctIndex": 3,
+          "explanation": "Methane is tetrahedral.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-3",
+          "question": "What is the molecular shape of methane (CH4)?",
+          "options": [
+            "Tetrahedral",
+            "Bent",
+            "Trigonal planar",
+            "Linear"
+          ],
+          "correctIndex": 0,
+          "explanation": "Methane is tetrahedral.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-4",
+          "question": "What is the molecular shape of water (H2O)?",
+          "options": [
+            "Tetrahedral",
+            "Bent",
+            "Trigonal planar",
+            "Linear"
+          ],
+          "correctIndex": 1,
+          "explanation": "Water is bent because oxygen has lone pairs.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-5",
+          "question": "What is the molecular shape of water (H2O)?",
+          "options": [
+            "Trigonal planar",
+            "Linear",
+            "Bent",
+            "Tetrahedral"
+          ],
+          "correctIndex": 2,
+          "explanation": "Water is bent because oxygen has lone pairs.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-6",
+          "question": "What is the molecular shape of water (H2O)?",
+          "options": [
+            "Linear",
+            "Trigonal planar",
+            "Tetrahedral",
+            "Bent"
+          ],
+          "correctIndex": 3,
+          "explanation": "Water is bent because oxygen has lone pairs.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-7",
+          "question": "What is the molecular shape of ammonia (NH3)?",
+          "options": [
+            "Trigonal pyramidal",
+            "Trigonal planar",
+            "Tetrahedral",
+            "Linear"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ammonia is trigonal pyramidal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-8",
+          "question": "What is the molecular shape of ammonia (NH3)?",
+          "options": [
+            "Linear",
+            "Trigonal pyramidal",
+            "Tetrahedral",
+            "Trigonal planar"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ammonia is trigonal pyramidal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-9",
+          "question": "What is the molecular shape of ammonia (NH3)?",
+          "options": [
+            "Trigonal planar",
+            "Tetrahedral",
+            "Trigonal pyramidal",
+            "Linear"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ammonia is trigonal pyramidal.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-10",
+          "question": "What is the molecular shape of carbon dioxide (CO2)?",
+          "options": [
+            "Bent",
+            "Tetrahedral",
+            "Trigonal planar",
+            "Linear"
+          ],
+          "correctIndex": 3,
+          "explanation": "CO2 is linear.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-11",
+          "question": "What is the molecular shape of carbon dioxide (CO2)?",
+          "options": [
+            "Linear",
+            "Trigonal planar",
+            "Tetrahedral",
+            "Bent"
+          ],
+          "correctIndex": 0,
+          "explanation": "CO2 is linear.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-12",
+          "question": "What is the molecular shape of carbon dioxide (CO2)?",
+          "options": [
+            "Bent",
+            "Linear",
+            "Tetrahedral",
+            "Trigonal planar"
+          ],
+          "correctIndex": 1,
+          "explanation": "CO2 is linear.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-13",
+          "question": "Which molecule is polar?",
+          "options": [
+            "CO2",
+            "CCl4",
+            "H2O",
+            "BF3"
+          ],
+          "correctIndex": 2,
+          "explanation": "Water is polar because its bent shape prevents dipole cancellation.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-14",
+          "question": "Which molecule is polar?",
+          "options": [
+            "CO2",
+            "BF3",
+            "CCl4",
+            "H2O"
+          ],
+          "correctIndex": 3,
+          "explanation": "Water is polar because its bent shape prevents dipole cancellation.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-15",
+          "question": "Which molecule is polar?",
+          "options": [
+            "H2O",
+            "CO2",
+            "CCl4",
+            "BF3"
+          ],
+          "correctIndex": 0,
+          "explanation": "Water is polar because its bent shape prevents dipole cancellation.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-16",
+          "question": "Which molecule is non-polar because of symmetry?",
+          "options": [
+            "SO2",
+            "CO2",
+            "NH3",
+            "H2O"
+          ],
+          "correctIndex": 1,
+          "explanation": "CO2 is symmetrical and non-polar.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-17",
+          "question": "Which molecule is non-polar because of symmetry?",
+          "options": [
+            "H2O",
+            "NH3",
+            "CO2",
+            "SO2"
+          ],
+          "correctIndex": 2,
+          "explanation": "CO2 is symmetrical and non-polar.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-18",
+          "question": "Which molecule is non-polar because of symmetry?",
+          "options": [
+            "NH3",
+            "H2O",
+            "SO2",
+            "CO2"
+          ],
+          "correctIndex": 3,
+          "explanation": "CO2 is symmetrical and non-polar.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-19",
+          "question": "Which molecule has sp3 hybridization on the central atom?",
+          "options": [
+            "CH4",
+            "BF3",
+            "BeCl2",
+            "CO2"
+          ],
+          "correctIndex": 0,
+          "explanation": "Methane carbon is sp3 hybridized.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-20",
+          "question": "Which molecule has sp3 hybridization on the central atom?",
+          "options": [
+            "BeCl2",
+            "CH4",
+            "BF3",
+            "CO2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Methane carbon is sp3 hybridized.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-21",
+          "question": "Which molecule has sp3 hybridization on the central atom?",
+          "options": [
+            "CO2",
+            "BF3",
+            "CH4",
+            "BeCl2"
+          ],
+          "correctIndex": 2,
+          "explanation": "Methane carbon is sp3 hybridized.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-22",
+          "question": "Which molecule has sp2 hybridization on the central atom?",
+          "options": [
+            "CH4",
+            "C2H6",
+            "NH3",
+            "BF3"
+          ],
+          "correctIndex": 3,
+          "explanation": "BF3 has three electron domains around boron.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-23",
+          "question": "Which molecule has sp2 hybridization on the central atom?",
+          "options": [
+            "BF3",
+            "NH3",
+            "C2H6",
+            "CH4"
+          ],
+          "correctIndex": 0,
+          "explanation": "BF3 has three electron domains around boron.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-24",
+          "question": "Which molecule has sp2 hybridization on the central atom?",
+          "options": [
+            "CH4",
+            "BF3",
+            "C2H6",
+            "NH3"
+          ],
+          "correctIndex": 1,
+          "explanation": "BF3 has three electron domains around boron.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-25",
+          "question": "Which molecule has sp hybridization on the central atom?",
+          "options": [
+            "NH3",
+            "CH4",
+            "CO2",
+            "PCl3"
+          ],
+          "correctIndex": 2,
+          "explanation": "CO2 carbon is sp hybridized.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-26",
+          "question": "Which molecule has sp hybridization on the central atom?",
+          "options": [
+            "CH4",
+            "PCl3",
+            "NH3",
+            "CO2"
+          ],
+          "correctIndex": 3,
+          "explanation": "CO2 carbon is sp hybridized.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-27",
+          "question": "Which molecule has sp hybridization on the central atom?",
+          "options": [
+            "CO2",
+            "NH3",
+            "PCl3",
+            "CH4"
+          ],
+          "correctIndex": 0,
+          "explanation": "CO2 carbon is sp hybridized.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-28",
+          "question": "How many sigma bonds are present in ethene (C2H4)?",
+          "options": [
+            "7",
+            "5",
+            "6",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ethene has five sigma bonds.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-29",
+          "question": "How many sigma bonds are present in ethene (C2H4)?",
+          "options": [
+            "4",
+            "6",
+            "5",
+            "7"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ethene has five sigma bonds.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-30",
+          "question": "How many sigma bonds are present in ethene (C2H4)?",
+          "options": [
+            "4",
+            "7",
+            "6",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ethene has five sigma bonds.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-31",
+          "question": "How many pi bonds are present in ethyne (C2H2)?",
+          "options": [
+            "2",
+            "0",
+            "3",
+            "1"
+          ],
+          "correctIndex": 0,
+          "explanation": "A triple bond contains two pi bonds.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-32",
+          "question": "How many pi bonds are present in ethyne (C2H2)?",
+          "options": [
+            "3",
+            "2",
+            "1",
+            "0"
+          ],
+          "correctIndex": 1,
+          "explanation": "A triple bond contains two pi bonds.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "chemical-bonding-medium-33",
+          "question": "How many pi bonds are present in ethyne (C2H2)?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "A triple bond contains two pi bonds.",
+          "difficulty": "medium"
+        }
+      ],
+      "hard": [
+        {
+          "id": "chemical-bonding-hard-1",
+          "question": "What is the formal charge on nitrogen in NH4+?",
+          "options": [
+            "-1",
+            "0",
+            "+2",
+            "+1"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nitrogen carries +1 formal charge in ammonium.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-2",
+          "question": "What is the formal charge on nitrogen in NH4+?",
+          "options": [
+            "+1",
+            "0",
+            "-1",
+            "+2"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nitrogen carries +1 formal charge in ammonium.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-3",
+          "question": "What is the formal charge on nitrogen in NH4+?",
+          "options": [
+            "-1",
+            "+1",
+            "0",
+            "+2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nitrogen carries +1 formal charge in ammonium.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-4",
+          "question": "What is the formal charge on oxygen in OH-?",
+          "options": [
+            "0",
+            "+1",
+            "-1",
+            "-2"
+          ],
+          "correctIndex": 2,
+          "explanation": "Oxygen carries -1 in hydroxide.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-5",
+          "question": "What is the formal charge on oxygen in OH-?",
+          "options": [
+            "-2",
+            "+1",
+            "0",
+            "-1"
+          ],
+          "correctIndex": 3,
+          "explanation": "Oxygen carries -1 in hydroxide.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-6",
+          "question": "What is the formal charge on oxygen in OH-?",
+          "options": [
+            "-1",
+            "0",
+            "-2",
+            "+1"
+          ],
+          "correctIndex": 0,
+          "explanation": "Oxygen carries -1 in hydroxide.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-7",
+          "question": "Why does BF3 act as a Lewis acid?",
+          "options": [
+            "Fluorine donates the pair.",
+            "Boron has an incomplete octet.",
+            "Boron has a lone pair.",
+            "It is ionic only."
+          ],
+          "correctIndex": 1,
+          "explanation": "BF3 can accept an electron pair because boron is electron deficient.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-8",
+          "question": "Why does BF3 act as a Lewis acid?",
+          "options": [
+            "Fluorine donates the pair.",
+            "It is ionic only.",
+            "Boron has an incomplete octet.",
+            "Boron has a lone pair."
+          ],
+          "correctIndex": 2,
+          "explanation": "BF3 can accept an electron pair because boron is electron deficient.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-9",
+          "question": "Why does BF3 act as a Lewis acid?",
+          "options": [
+            "Boron has a lone pair.",
+            "It is ionic only.",
+            "Fluorine donates the pair.",
+            "Boron has an incomplete octet."
+          ],
+          "correctIndex": 3,
+          "explanation": "BF3 can accept an electron pair because boron is electron deficient.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-10",
+          "question": "Why is AlCl3 more covalent than NaCl?",
+          "options": [
+            "Al3+ polarizes chloride strongly.",
+            "Na+ is more polarizing.",
+            "NaCl has pi bonds.",
+            "AlCl3 has no chloride ions."
+          ],
+          "correctIndex": 0,
+          "explanation": "A small highly charged cation increases covalent character.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-11",
+          "question": "Why is AlCl3 more covalent than NaCl?",
+          "options": [
+            "Na+ is more polarizing.",
+            "Al3+ polarizes chloride strongly.",
+            "NaCl has pi bonds.",
+            "AlCl3 has no chloride ions."
+          ],
+          "correctIndex": 1,
+          "explanation": "A small highly charged cation increases covalent character.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-12",
+          "question": "Why is AlCl3 more covalent than NaCl?",
+          "options": [
+            "Na+ is more polarizing.",
+            "NaCl has pi bonds.",
+            "Al3+ polarizes chloride strongly.",
+            "AlCl3 has no chloride ions."
+          ],
+          "correctIndex": 2,
+          "explanation": "A small highly charged cation increases covalent character.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-13",
+          "question": "Which ion is most polarizing?",
+          "options": [
+            "Mg2+",
+            "K+",
+            "Na+",
+            "Al3+"
+          ],
+          "correctIndex": 3,
+          "explanation": "Al3+ has very high charge density.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-14",
+          "question": "Which ion is most polarizing?",
+          "options": [
+            "Al3+",
+            "K+",
+            "Na+",
+            "Mg2+"
+          ],
+          "correctIndex": 0,
+          "explanation": "Al3+ has very high charge density.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-15",
+          "question": "Which ion is most polarizing?",
+          "options": [
+            "K+",
+            "Al3+",
+            "Na+",
+            "Mg2+"
+          ],
+          "correctIndex": 1,
+          "explanation": "Al3+ has very high charge density.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-16",
+          "question": "Which fluoride is most ionic?",
+          "options": [
+            "BeF2",
+            "LiF",
+            "CsF",
+            "AlF3"
+          ],
+          "correctIndex": 2,
+          "explanation": "A large low-charge-density cation gives the most ionic fluoride.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-17",
+          "question": "Which fluoride is most ionic?",
+          "options": [
+            "AlF3",
+            "BeF2",
+            "LiF",
+            "CsF"
+          ],
+          "correctIndex": 3,
+          "explanation": "A large low-charge-density cation gives the most ionic fluoride.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-18",
+          "question": "Which fluoride is most ionic?",
+          "options": [
+            "CsF",
+            "BeF2",
+            "LiF",
+            "AlF3"
+          ],
+          "correctIndex": 0,
+          "explanation": "A large low-charge-density cation gives the most ionic fluoride.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-19",
+          "question": "Which molecule is paramagnetic?",
+          "options": [
+            "CO2",
+            "O2",
+            "N2",
+            "CH4"
+          ],
+          "correctIndex": 1,
+          "explanation": "O2 has unpaired electrons in molecular orbitals.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-20",
+          "question": "Which molecule is paramagnetic?",
+          "options": [
+            "N2",
+            "CH4",
+            "O2",
+            "CO2"
+          ],
+          "correctIndex": 2,
+          "explanation": "O2 has unpaired electrons in molecular orbitals.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-21",
+          "question": "Which molecule is paramagnetic?",
+          "options": [
+            "CO2",
+            "N2",
+            "CH4",
+            "O2"
+          ],
+          "correctIndex": 3,
+          "explanation": "O2 has unpaired electrons in molecular orbitals.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-22",
+          "question": "What is the bond order in O2?",
+          "options": [
+            "2",
+            "1",
+            "2.5",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanation": "O2 has bond order 2.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-23",
+          "question": "What is the bond order in O2?",
+          "options": [
+            "1",
+            "2",
+            "2.5",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "O2 has bond order 2.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-24",
+          "question": "What is the bond order in O2?",
+          "options": [
+            "1",
+            "2.5",
+            "2",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "O2 has bond order 2.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-25",
+          "question": "What is the bond order in O2+?",
+          "options": [
+            "3",
+            "1.5",
+            "2",
+            "2.5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Removing one antibonding electron raises bond order.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-26",
+          "question": "What is the bond order in O2+?",
+          "options": [
+            "2.5",
+            "1.5",
+            "2",
+            "3"
+          ],
+          "correctIndex": 0,
+          "explanation": "Removing one antibonding electron raises bond order.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-27",
+          "question": "What is the bond order in O2+?",
+          "options": [
+            "1.5",
+            "2.5",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Removing one antibonding electron raises bond order.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-28",
+          "question": "Which statement about resonance is correct?",
+          "options": [
+            "Atoms move between structures.",
+            "Only one form exists physically.",
+            "The real structure is a hybrid.",
+            "Resonance changes formula."
+          ],
+          "correctIndex": 2,
+          "explanation": "Resonance forms are contributors to a hybrid.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-29",
+          "question": "Which statement about resonance is correct?",
+          "options": [
+            "Resonance changes formula.",
+            "Atoms move between structures.",
+            "Only one form exists physically.",
+            "The real structure is a hybrid."
+          ],
+          "correctIndex": 3,
+          "explanation": "Resonance forms are contributors to a hybrid.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-30",
+          "question": "Which statement about resonance is correct?",
+          "options": [
+            "The real structure is a hybrid.",
+            "Only one form exists physically.",
+            "Atoms move between structures.",
+            "Resonance changes formula."
+          ],
+          "correctIndex": 0,
+          "explanation": "Resonance forms are contributors to a hybrid.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-31",
+          "question": "Why are the S-O bonds in SO2 equal?",
+          "options": [
+            "SO2 is ionic.",
+            "Resonance delocalizes the bonding.",
+            "Sulfur has no valence electrons.",
+            "Both are pure single bonds."
+          ],
+          "correctIndex": 1,
+          "explanation": "Resonance gives both S-O bonds equal average character.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-32",
+          "question": "Why are the S-O bonds in SO2 equal?",
+          "options": [
+            "SO2 is ionic.",
+            "Sulfur has no valence electrons.",
+            "Resonance delocalizes the bonding.",
+            "Both are pure single bonds."
+          ],
+          "correctIndex": 2,
+          "explanation": "Resonance gives both S-O bonds equal average character.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "chemical-bonding-hard-33",
+          "question": "Why are the S-O bonds in SO2 equal?",
+          "options": [
+            "Both are pure single bonds.",
+            "SO2 is ionic.",
+            "Sulfur has no valence electrons.",
+            "Resonance delocalizes the bonding."
+          ],
+          "correctIndex": 3,
+          "explanation": "Resonance gives both S-O bonds equal average character.",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  },
+  "hydrocarbons": {
+    "topic": "Hydrocarbons",
+    "videoUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+    "videoDuration": 10,
+    "description": "Cover hydrocarbon families, reactions, isomerism, aromaticity, and advanced reaction logic with adaptive practice.",
+    "questions": {
+      "easy": [
+        {
+          "id": "hydrocarbons-easy-1",
+          "question": "Which homologous series has formula CnH2n+2?",
+          "options": [
+            "Alkanes",
+            "Arenes",
+            "Alkenes",
+            "Alkynes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Alkanes follow CnH2n+2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-2",
+          "question": "Which homologous series has formula CnH2n+2?",
+          "options": [
+            "Alkynes",
+            "Alkanes",
+            "Alkenes",
+            "Arenes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Alkanes follow CnH2n+2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-3",
+          "question": "Which homologous series has formula CnH2n+2?",
+          "options": [
+            "Arenes",
+            "Alkynes",
+            "Alkanes",
+            "Alkenes"
+          ],
+          "correctIndex": 2,
+          "explanation": "Alkanes follow CnH2n+2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-4",
+          "question": "Which homologous series has formula CnH2n?",
+          "options": [
+            "Alkynes",
+            "Alkanes",
+            "Alcohols",
+            "Alkenes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Acyclic alkenes follow CnH2n.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-5",
+          "question": "Which homologous series has formula CnH2n?",
+          "options": [
+            "Alkenes",
+            "Alcohols",
+            "Alkynes",
+            "Alkanes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Acyclic alkenes follow CnH2n.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-6",
+          "question": "Which homologous series has formula CnH2n?",
+          "options": [
+            "Alcohols",
+            "Alkenes",
+            "Alkanes",
+            "Alkynes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Acyclic alkenes follow CnH2n.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-7",
+          "question": "Which homologous series has formula CnH2n-2?",
+          "options": [
+            "Arenes",
+            "Alkanes",
+            "Alkynes",
+            "Alkenes"
+          ],
+          "correctIndex": 2,
+          "explanation": "Alkynes follow CnH2n-2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-8",
+          "question": "Which homologous series has formula CnH2n-2?",
+          "options": [
+            "Alkenes",
+            "Alkanes",
+            "Arenes",
+            "Alkynes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Alkynes follow CnH2n-2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-9",
+          "question": "Which homologous series has formula CnH2n-2?",
+          "options": [
+            "Alkynes",
+            "Arenes",
+            "Alkenes",
+            "Alkanes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Alkynes follow CnH2n-2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-10",
+          "question": "What is the molecular formula of methane?",
+          "options": [
+            "C2H4",
+            "CH4",
+            "C2H6",
+            "C2H2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Methane is CH4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-11",
+          "question": "What is the molecular formula of methane?",
+          "options": [
+            "C2H2",
+            "C2H6",
+            "CH4",
+            "C2H4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Methane is CH4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-12",
+          "question": "What is the molecular formula of methane?",
+          "options": [
+            "C2H2",
+            "C2H4",
+            "C2H6",
+            "CH4"
+          ],
+          "correctIndex": 3,
+          "explanation": "Methane is CH4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-13",
+          "question": "What is the molecular formula of ethane?",
+          "options": [
+            "C2H6",
+            "CH4",
+            "C2H4",
+            "C3H8"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ethane is C2H6.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-14",
+          "question": "What is the molecular formula of ethane?",
+          "options": [
+            "C3H8",
+            "C2H6",
+            "C2H4",
+            "CH4"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ethane is C2H6.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-15",
+          "question": "What is the molecular formula of ethane?",
+          "options": [
+            "C3H8",
+            "CH4",
+            "C2H6",
+            "C2H4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ethane is C2H6.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-16",
+          "question": "What is the molecular formula of ethene?",
+          "options": [
+            "C3H6",
+            "C2H2",
+            "C2H6",
+            "C2H4"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ethene is C2H4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-17",
+          "question": "What is the molecular formula of ethene?",
+          "options": [
+            "C2H4",
+            "C2H2",
+            "C2H6",
+            "C3H6"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ethene is C2H4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-18",
+          "question": "What is the molecular formula of ethene?",
+          "options": [
+            "C3H6",
+            "C2H4",
+            "C2H6",
+            "C2H2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ethene is C2H4.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-19",
+          "question": "What is the molecular formula of ethyne?",
+          "options": [
+            "C2H6",
+            "C2H4",
+            "C2H2",
+            "C3H4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ethyne is C2H2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-20",
+          "question": "What is the molecular formula of ethyne?",
+          "options": [
+            "C3H4",
+            "C2H6",
+            "C2H4",
+            "C2H2"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ethyne is C2H2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-21",
+          "question": "What is the molecular formula of ethyne?",
+          "options": [
+            "C2H2",
+            "C2H6",
+            "C2H4",
+            "C3H4"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ethyne is C2H2.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-22",
+          "question": "Which hydrocarbon is saturated?",
+          "options": [
+            "Benzene",
+            "Propane",
+            "Propene",
+            "Propyne"
+          ],
+          "correctIndex": 1,
+          "explanation": "Propane has only single bonds.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-23",
+          "question": "Which hydrocarbon is saturated?",
+          "options": [
+            "Benzene",
+            "Propyne",
+            "Propane",
+            "Propene"
+          ],
+          "correctIndex": 2,
+          "explanation": "Propane has only single bonds.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-24",
+          "question": "Which hydrocarbon is saturated?",
+          "options": [
+            "Propyne",
+            "Propene",
+            "Benzene",
+            "Propane"
+          ],
+          "correctIndex": 3,
+          "explanation": "Propane has only single bonds.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-25",
+          "question": "Which hydrocarbon is unsaturated?",
+          "options": [
+            "Butene",
+            "Cyclobutane",
+            "Butane",
+            "Methane"
+          ],
+          "correctIndex": 0,
+          "explanation": "Butene contains a multiple bond.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-26",
+          "question": "Which hydrocarbon is unsaturated?",
+          "options": [
+            "Cyclobutane",
+            "Butene",
+            "Methane",
+            "Butane"
+          ],
+          "correctIndex": 1,
+          "explanation": "Butene contains a multiple bond.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-27",
+          "question": "Which hydrocarbon is unsaturated?",
+          "options": [
+            "Methane",
+            "Butane",
+            "Butene",
+            "Cyclobutane"
+          ],
+          "correctIndex": 2,
+          "explanation": "Butene contains a multiple bond.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-28",
+          "question": "Which compound contains a carbon-carbon triple bond?",
+          "options": [
+            "Propene",
+            "Propane",
+            "Cyclopropane",
+            "Propyne"
+          ],
+          "correctIndex": 3,
+          "explanation": "Propyne is an alkyne.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-29",
+          "question": "Which compound contains a carbon-carbon triple bond?",
+          "options": [
+            "Propyne",
+            "Cyclopropane",
+            "Propane",
+            "Propene"
+          ],
+          "correctIndex": 0,
+          "explanation": "Propyne is an alkyne.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-30",
+          "question": "Which compound contains a carbon-carbon triple bond?",
+          "options": [
+            "Propene",
+            "Propyne",
+            "Propane",
+            "Cyclopropane"
+          ],
+          "correctIndex": 1,
+          "explanation": "Propyne is an alkyne.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-31",
+          "question": "Which hydrocarbon is aromatic?",
+          "options": [
+            "Propyne",
+            "Ethene",
+            "Benzene",
+            "Cyclohexane"
+          ],
+          "correctIndex": 2,
+          "explanation": "Benzene is aromatic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-32",
+          "question": "Which hydrocarbon is aromatic?",
+          "options": [
+            "Propyne",
+            "Cyclohexane",
+            "Ethene",
+            "Benzene"
+          ],
+          "correctIndex": 3,
+          "explanation": "Benzene is aromatic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-33",
+          "question": "Which hydrocarbon is aromatic?",
+          "options": [
+            "Benzene",
+            "Cyclohexane",
+            "Ethene",
+            "Propyne"
+          ],
+          "correctIndex": 0,
+          "explanation": "Benzene is aromatic.",
+          "difficulty": "easy"
+        },
+        {
+          "id": "hydrocarbons-easy-34",
+          "question": "Which term describes hydrocarbons with only single bonds?",
+          "options": [
+            "Branched only",
+            "Saturated",
+            "Aromatic",
+            "Unsaturated"
+          ],
+          "correctIndex": 1,
+          "explanation": "Saturated hydrocarbons contain only single bonds.",
+          "difficulty": "easy"
+        }
+      ],
+      "medium": [
+        {
+          "id": "hydrocarbons-medium-1",
+          "question": "What is the IUPAC name of C3H8?",
+          "options": [
+            "Propyne",
+            "Propene",
+            "Propane",
+            "Cyclopropane"
+          ],
+          "correctIndex": 2,
+          "explanation": "C3H8 is propane.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-2",
+          "question": "What is the IUPAC name of C3H8?",
+          "options": [
+            "Propyne",
+            "Propene",
+            "Cyclopropane",
+            "Propane"
+          ],
+          "correctIndex": 3,
+          "explanation": "C3H8 is propane.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-3",
+          "question": "What is the IUPAC name of C3H8?",
+          "options": [
+            "Propane",
+            "Propene",
+            "Cyclopropane",
+            "Propyne"
+          ],
+          "correctIndex": 0,
+          "explanation": "C3H8 is propane.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-4",
+          "question": "Which reaction is characteristic of alkanes?",
+          "options": [
+            "Hydration",
+            "Substitution",
+            "Polymerization",
+            "Addition"
+          ],
+          "correctIndex": 1,
+          "explanation": "Alkanes commonly undergo substitution.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-5",
+          "question": "Which reaction is characteristic of alkanes?",
+          "options": [
+            "Addition",
+            "Hydration",
+            "Substitution",
+            "Polymerization"
+          ],
+          "correctIndex": 2,
+          "explanation": "Alkanes commonly undergo substitution.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-6",
+          "question": "Which reaction is characteristic of alkanes?",
+          "options": [
+            "Addition",
+            "Hydration",
+            "Polymerization",
+            "Substitution"
+          ],
+          "correctIndex": 3,
+          "explanation": "Alkanes commonly undergo substitution.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-7",
+          "question": "Which reaction is characteristic of alkenes?",
+          "options": [
+            "Addition",
+            "Neutralization",
+            "Condensation",
+            "Substitution"
+          ],
+          "correctIndex": 0,
+          "explanation": "Alkenes typically undergo addition.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-8",
+          "question": "Which reaction is characteristic of alkenes?",
+          "options": [
+            "Neutralization",
+            "Addition",
+            "Condensation",
+            "Substitution"
+          ],
+          "correctIndex": 1,
+          "explanation": "Alkenes typically undergo addition.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-9",
+          "question": "Which reaction is characteristic of alkenes?",
+          "options": [
+            "Substitution",
+            "Neutralization",
+            "Addition",
+            "Condensation"
+          ],
+          "correctIndex": 2,
+          "explanation": "Alkenes typically undergo addition.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-10",
+          "question": "What is formed when ethene reacts with hydrogen?",
+          "options": [
+            "Ethyne",
+            "Ethanol",
+            "Ethanal",
+            "Ethane"
+          ],
+          "correctIndex": 3,
+          "explanation": "Hydrogenation of ethene gives ethane.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-11",
+          "question": "What is formed when ethene reacts with hydrogen?",
+          "options": [
+            "Ethane",
+            "Ethanal",
+            "Ethanol",
+            "Ethyne"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hydrogenation of ethene gives ethane.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-12",
+          "question": "What is formed when ethene reacts with hydrogen?",
+          "options": [
+            "Ethyne",
+            "Ethane",
+            "Ethanal",
+            "Ethanol"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hydrogenation of ethene gives ethane.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-13",
+          "question": "Which test distinguishes alkenes from alkanes?",
+          "options": [
+            "Litmus test",
+            "Flame test",
+            "Bromine water decolorization",
+            "Silver mirror test"
+          ],
+          "correctIndex": 2,
+          "explanation": "Alkenes decolorize bromine water.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-14",
+          "question": "Which test distinguishes alkenes from alkanes?",
+          "options": [
+            "Litmus test",
+            "Silver mirror test",
+            "Flame test",
+            "Bromine water decolorization"
+          ],
+          "correctIndex": 3,
+          "explanation": "Alkenes decolorize bromine water.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-15",
+          "question": "Which test distinguishes alkenes from alkanes?",
+          "options": [
+            "Bromine water decolorization",
+            "Litmus test",
+            "Silver mirror test",
+            "Flame test"
+          ],
+          "correctIndex": 0,
+          "explanation": "Alkenes decolorize bromine water.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-16",
+          "question": "Which hydrocarbon can show chain isomerism?",
+          "options": [
+            "Propane",
+            "Butane",
+            "Ethane",
+            "Methane"
+          ],
+          "correctIndex": 1,
+          "explanation": "Butane is the first alkane with chain isomers.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-17",
+          "question": "Which hydrocarbon can show chain isomerism?",
+          "options": [
+            "Ethane",
+            "Methane",
+            "Butane",
+            "Propane"
+          ],
+          "correctIndex": 2,
+          "explanation": "Butane is the first alkane with chain isomers.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-18",
+          "question": "Which hydrocarbon can show chain isomerism?",
+          "options": [
+            "Methane",
+            "Ethane",
+            "Propane",
+            "Butane"
+          ],
+          "correctIndex": 3,
+          "explanation": "Butane is the first alkane with chain isomers.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-19",
+          "question": "Which process converts long-chain hydrocarbons into shorter ones?",
+          "options": [
+            "Cracking",
+            "Polymerization",
+            "Neutralization",
+            "Hydrogenation"
+          ],
+          "correctIndex": 0,
+          "explanation": "Cracking breaks larger hydrocarbons into smaller ones.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-20",
+          "question": "Which process converts long-chain hydrocarbons into shorter ones?",
+          "options": [
+            "Polymerization",
+            "Cracking",
+            "Neutralization",
+            "Hydrogenation"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cracking breaks larger hydrocarbons into smaller ones.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-21",
+          "question": "Which process converts long-chain hydrocarbons into shorter ones?",
+          "options": [
+            "Hydrogenation",
+            "Neutralization",
+            "Cracking",
+            "Polymerization"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cracking breaks larger hydrocarbons into smaller ones.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-22",
+          "question": "Why are alkenes more reactive than alkanes?",
+          "options": [
+            "They have no sigma bonds.",
+            "They are aromatic.",
+            "They contain fewer carbons.",
+            "Their pi bond is weaker and exposed."
+          ],
+          "correctIndex": 3,
+          "explanation": "The pi bond reacts more readily than a sigma bond.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-23",
+          "question": "Why are alkenes more reactive than alkanes?",
+          "options": [
+            "Their pi bond is weaker and exposed.",
+            "They have no sigma bonds.",
+            "They contain fewer carbons.",
+            "They are aromatic."
+          ],
+          "correctIndex": 0,
+          "explanation": "The pi bond reacts more readily than a sigma bond.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-24",
+          "question": "Why are alkenes more reactive than alkanes?",
+          "options": [
+            "They contain fewer carbons.",
+            "Their pi bond is weaker and exposed.",
+            "They have no sigma bonds.",
+            "They are aromatic."
+          ],
+          "correctIndex": 1,
+          "explanation": "The pi bond reacts more readily than a sigma bond.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-25",
+          "question": "What is produced during complete combustion of hydrocarbons?",
+          "options": [
+            "CO and H2",
+            "C and H2",
+            "CO2 and H2O",
+            "CO2 and H2"
+          ],
+          "correctIndex": 2,
+          "explanation": "Complete combustion yields carbon dioxide and water.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-26",
+          "question": "What is produced during complete combustion of hydrocarbons?",
+          "options": [
+            "CO and H2",
+            "CO2 and H2",
+            "C and H2",
+            "CO2 and H2O"
+          ],
+          "correctIndex": 3,
+          "explanation": "Complete combustion yields carbon dioxide and water.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-27",
+          "question": "What is produced during complete combustion of hydrocarbons?",
+          "options": [
+            "CO2 and H2O",
+            "CO and H2",
+            "CO2 and H2",
+            "C and H2"
+          ],
+          "correctIndex": 0,
+          "explanation": "Complete combustion yields carbon dioxide and water.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-28",
+          "question": "Which hydrocarbon undergoes polymerization to form polyethene?",
+          "options": [
+            "Methane",
+            "Ethene",
+            "Ethyne",
+            "Ethane"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ethene forms polyethene by addition polymerization.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-29",
+          "question": "Which hydrocarbon undergoes polymerization to form polyethene?",
+          "options": [
+            "Ethyne",
+            "Ethane",
+            "Ethene",
+            "Methane"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ethene forms polyethene by addition polymerization.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-30",
+          "question": "Which hydrocarbon undergoes polymerization to form polyethene?",
+          "options": [
+            "Ethyne",
+            "Ethane",
+            "Methane",
+            "Ethene"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ethene forms polyethene by addition polymerization.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-31",
+          "question": "Which hydrocarbon can show geometrical isomerism?",
+          "options": [
+            "But-2-ene",
+            "Ethene",
+            "But-1-yne",
+            "Propane"
+          ],
+          "correctIndex": 0,
+          "explanation": "But-2-ene can exist as cis and trans isomers.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-32",
+          "question": "Which hydrocarbon can show geometrical isomerism?",
+          "options": [
+            "Propane",
+            "But-2-ene",
+            "But-1-yne",
+            "Ethene"
+          ],
+          "correctIndex": 1,
+          "explanation": "But-2-ene can exist as cis and trans isomers.",
+          "difficulty": "medium"
+        },
+        {
+          "id": "hydrocarbons-medium-33",
+          "question": "Which hydrocarbon can show geometrical isomerism?",
+          "options": [
+            "Ethene",
+            "But-1-yne",
+            "But-2-ene",
+            "Propane"
+          ],
+          "correctIndex": 2,
+          "explanation": "But-2-ene can exist as cis and trans isomers.",
+          "difficulty": "medium"
+        }
+      ],
+      "hard": [
+        {
+          "id": "hydrocarbons-hard-1",
+          "question": "Which alkene is more stable?",
+          "options": [
+            "But-1-ene",
+            "Cis-but-2-ene",
+            "Propene",
+            "Trans-but-2-ene"
+          ],
+          "correctIndex": 3,
+          "explanation": "Trans-but-2-ene has less steric repulsion.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-2",
+          "question": "Which alkene is more stable?",
+          "options": [
+            "Trans-but-2-ene",
+            "But-1-ene",
+            "Cis-but-2-ene",
+            "Propene"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trans-but-2-ene has less steric repulsion.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-3",
+          "question": "Which alkene is more stable?",
+          "options": [
+            "Cis-but-2-ene",
+            "Trans-but-2-ene",
+            "But-1-ene",
+            "Propene"
+          ],
+          "correctIndex": 1,
+          "explanation": "Trans-but-2-ene has less steric repulsion.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-4",
+          "question": "Which carbocation is most stable?",
+          "options": [
+            "Primary carbocation",
+            "Vinyl carbocation",
+            "Tertiary carbocation",
+            "Methyl carbocation"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tertiary carbocations are most stabilized.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-5",
+          "question": "Which carbocation is most stable?",
+          "options": [
+            "Vinyl carbocation",
+            "Methyl carbocation",
+            "Primary carbocation",
+            "Tertiary carbocation"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tertiary carbocations are most stabilized.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-6",
+          "question": "Which carbocation is most stable?",
+          "options": [
+            "Tertiary carbocation",
+            "Primary carbocation",
+            "Methyl carbocation",
+            "Vinyl carbocation"
+          ],
+          "correctIndex": 0,
+          "explanation": "Tertiary carbocations are most stabilized.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-7",
+          "question": "What is the major product when propene reacts with HBr without peroxide?",
+          "options": [
+            "Propane",
+            "2-bromopropane",
+            "1-bromopropane",
+            "Propanol"
+          ],
+          "correctIndex": 1,
+          "explanation": "Normal HBr addition to propene follows Markovnikov rule.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-8",
+          "question": "What is the major product when propene reacts with HBr without peroxide?",
+          "options": [
+            "1-bromopropane",
+            "Propane",
+            "2-bromopropane",
+            "Propanol"
+          ],
+          "correctIndex": 2,
+          "explanation": "Normal HBr addition to propene follows Markovnikov rule.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-9",
+          "question": "What is the major product when propene reacts with HBr without peroxide?",
+          "options": [
+            "Propane",
+            "1-bromopropane",
+            "Propanol",
+            "2-bromopropane"
+          ],
+          "correctIndex": 3,
+          "explanation": "Normal HBr addition to propene follows Markovnikov rule.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-10",
+          "question": "What is the major product when propene reacts with HBr in peroxide?",
+          "options": [
+            "1-bromopropane",
+            "Propane",
+            "2-bromopropane",
+            "Propan-2-ol"
+          ],
+          "correctIndex": 0,
+          "explanation": "Peroxide effect gives anti-Markovnikov addition.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-11",
+          "question": "What is the major product when propene reacts with HBr in peroxide?",
+          "options": [
+            "2-bromopropane",
+            "1-bromopropane",
+            "Propan-2-ol",
+            "Propane"
+          ],
+          "correctIndex": 1,
+          "explanation": "Peroxide effect gives anti-Markovnikov addition.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-12",
+          "question": "What is the major product when propene reacts with HBr in peroxide?",
+          "options": [
+            "2-bromopropane",
+            "Propane",
+            "1-bromopropane",
+            "Propan-2-ol"
+          ],
+          "correctIndex": 2,
+          "explanation": "Peroxide effect gives anti-Markovnikov addition.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-13",
+          "question": "Why does benzene resist addition reactions?",
+          "options": [
+            "Benzene is ionic.",
+            "Benzene has no pi electrons.",
+            "Benzene has only sigma bonds.",
+            "Addition would destroy aromatic stabilization."
+          ],
+          "correctIndex": 3,
+          "explanation": "Benzene prefers substitution to keep aromaticity.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-14",
+          "question": "Why does benzene resist addition reactions?",
+          "options": [
+            "Addition would destroy aromatic stabilization.",
+            "Benzene has no pi electrons.",
+            "Benzene is ionic.",
+            "Benzene has only sigma bonds."
+          ],
+          "correctIndex": 0,
+          "explanation": "Benzene prefers substitution to keep aromaticity.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-15",
+          "question": "Why does benzene resist addition reactions?",
+          "options": [
+            "Benzene is ionic.",
+            "Addition would destroy aromatic stabilization.",
+            "Benzene has no pi electrons.",
+            "Benzene has only sigma bonds."
+          ],
+          "correctIndex": 1,
+          "explanation": "Benzene prefers substitution to keep aromaticity.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-16",
+          "question": "Which reaction is typical for benzene?",
+          "options": [
+            "Nucleophilic addition",
+            "Free-radical polymerization",
+            "Electrophilic substitution",
+            "Hydration"
+          ],
+          "correctIndex": 2,
+          "explanation": "Benzene usually undergoes electrophilic substitution.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-17",
+          "question": "Which reaction is typical for benzene?",
+          "options": [
+            "Free-radical polymerization",
+            "Nucleophilic addition",
+            "Hydration",
+            "Electrophilic substitution"
+          ],
+          "correctIndex": 3,
+          "explanation": "Benzene usually undergoes electrophilic substitution.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-18",
+          "question": "Which reaction is typical for benzene?",
+          "options": [
+            "Electrophilic substitution",
+            "Hydration",
+            "Nucleophilic addition",
+            "Free-radical polymerization"
+          ],
+          "correctIndex": 0,
+          "explanation": "Benzene usually undergoes electrophilic substitution.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-19",
+          "question": "Which intermediate forms during nitration of benzene?",
+          "options": [
+            "Bromide radical",
+            "Nitronium ion",
+            "Hydroxide ion",
+            "Methyl cation"
+          ],
+          "correctIndex": 1,
+          "explanation": "The nitrating mixture generates nitronium ion.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-20",
+          "question": "Which intermediate forms during nitration of benzene?",
+          "options": [
+            "Hydroxide ion",
+            "Bromide radical",
+            "Nitronium ion",
+            "Methyl cation"
+          ],
+          "correctIndex": 2,
+          "explanation": "The nitrating mixture generates nitronium ion.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-21",
+          "question": "Which intermediate forms during nitration of benzene?",
+          "options": [
+            "Methyl cation",
+            "Bromide radical",
+            "Hydroxide ion",
+            "Nitronium ion"
+          ],
+          "correctIndex": 3,
+          "explanation": "The nitrating mixture generates nitronium ion.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-22",
+          "question": "Why is ethyne more acidic than ethene?",
+          "options": [
+            "Its conjugate base is stabilized by sp carbon.",
+            "Ethyne has no pi bonds.",
+            "Ethene is aromatic.",
+            "Ethene forms only ionic bonds."
+          ],
+          "correctIndex": 0,
+          "explanation": "sp carbon holds negative charge more effectively.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-23",
+          "question": "Why is ethyne more acidic than ethene?",
+          "options": [
+            "Ethene is aromatic.",
+            "Its conjugate base is stabilized by sp carbon.",
+            "Ethyne has no pi bonds.",
+            "Ethene forms only ionic bonds."
+          ],
+          "correctIndex": 1,
+          "explanation": "sp carbon holds negative charge more effectively.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-24",
+          "question": "Why is ethyne more acidic than ethene?",
+          "options": [
+            "Ethyne has no pi bonds.",
+            "Ethene forms only ionic bonds.",
+            "Its conjugate base is stabilized by sp carbon.",
+            "Ethene is aromatic."
+          ],
+          "correctIndex": 2,
+          "explanation": "sp carbon holds negative charge more effectively.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-25",
+          "question": "What is the bond angle around each carbon in ethyne?",
+          "options": [
+            "109.5�",
+            "120�",
+            "104.5�",
+            "180�"
+          ],
+          "correctIndex": 3,
+          "explanation": "sp-hybridized carbon gives a linear angle.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-26",
+          "question": "What is the bond angle around each carbon in ethyne?",
+          "options": [
+            "180�",
+            "120�",
+            "109.5�",
+            "104.5�"
+          ],
+          "correctIndex": 0,
+          "explanation": "sp-hybridized carbon gives a linear angle.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-27",
+          "question": "What is the bond angle around each carbon in ethyne?",
+          "options": [
+            "109.5�",
+            "180�",
+            "120�",
+            "104.5�"
+          ],
+          "correctIndex": 1,
+          "explanation": "sp-hybridized carbon gives a linear angle.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-28",
+          "question": "What is the major product of complete hydrogenation of benzene?",
+          "options": [
+            "Cyclohexene",
+            "Hexane",
+            "Cyclohexane",
+            "Phenol"
+          ],
+          "correctIndex": 2,
+          "explanation": "Hydrogenation saturates the aromatic ring to cyclohexane.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-29",
+          "question": "What is the major product of complete hydrogenation of benzene?",
+          "options": [
+            "Phenol",
+            "Hexane",
+            "Cyclohexene",
+            "Cyclohexane"
+          ],
+          "correctIndex": 3,
+          "explanation": "Hydrogenation saturates the aromatic ring to cyclohexane.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-30",
+          "question": "What is the major product of complete hydrogenation of benzene?",
+          "options": [
+            "Cyclohexane",
+            "Cyclohexene",
+            "Hexane",
+            "Phenol"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hydrogenation saturates the aromatic ring to cyclohexane.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-31",
+          "question": "Which hydrocarbon has the highest octane rating generally?",
+          "options": [
+            "A straight-chain alkane of same formula",
+            "A branched alkane",
+            "Methane only",
+            "A terminal alkyne"
+          ],
+          "correctIndex": 1,
+          "explanation": "Branched alkanes typically have higher octane number.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-32",
+          "question": "Which hydrocarbon has the highest octane rating generally?",
+          "options": [
+            "A straight-chain alkane of same formula",
+            "A terminal alkyne",
+            "A branched alkane",
+            "Methane only"
+          ],
+          "correctIndex": 2,
+          "explanation": "Branched alkanes typically have higher octane number.",
+          "difficulty": "hard"
+        },
+        {
+          "id": "hydrocarbons-hard-33",
+          "question": "Which hydrocarbon has the highest octane rating generally?",
+          "options": [
+            "Methane only",
+            "A terminal alkyne",
+            "A straight-chain alkane of same formula",
+            "A branched alkane"
+          ],
+          "correctIndex": 3,
+          "explanation": "Branched alkanes typically have higher octane number.",
+          "difficulty": "hard"
+        }
+      ]
+    }
+  }
+}
