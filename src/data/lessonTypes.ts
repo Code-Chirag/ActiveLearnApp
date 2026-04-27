@@ -7,6 +7,13 @@ export interface Question {
   difficulty: "easy" | "medium" | "hard";
 }
 
+export interface SolvedQuestion {
+  id: string;
+  question: string;
+  answer: string;
+  explanation?: string;
+}
+
 export interface ChapterContentSection {
   id: string;
   type:
@@ -21,6 +28,7 @@ export interface ChapterContentSection {
   body: string;
   bullets?: string[];
   mediaUrl?: string;
+  solvedQuestions?: SolvedQuestion[];
 }
 
 export interface ChapterContent {

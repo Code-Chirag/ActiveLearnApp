@@ -1,15 +1,17 @@
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
+import { ChevronRight, Target, Calendar } from "lucide-react";
 
 import ContinueCard from "@/components/ContinueCard";
 import SubjectCard from "@/components/SubjectCard";
 import FocusTodaySection from "@/components/FocusTodaySection";
 import WeeklyStreakSection from "../components/WeeklyStreakSection";
-import BottomNav from "@/components/BottomNav";
 import { useDashboardData } from "@/hooks/useDashboardDataWithDB";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import { fetchSubjectFocusToday, SubjectFocusToday } from "@/services/api";
+import { fetchSubjectFocusToday, SubjectFocusToday, fetchStudyPlans } from "@/services/api";
+import { getDueItems, getSRStats } from "@/services/spacedRepetition";
+import { SRItem } from "@/types/spacedRepetition";
 
 const DAILY_TOPIC_GOAL = 3;
 
@@ -20,6 +22,18 @@ export default function Dashboard() {
   const [focusData, setFocusData] = useState<SubjectFocusToday | null>(null);
   const [isFocusLoading, setIsFocusLoading] = useState(false);
   const { streak, totalXp, lastConceptData, subjects } = useDashboardData();
+  const [srItems, setSrItems] = useState<SRItem[]>([]);
+  const [srStats, setSrStats] = useState({ dueToday: 0, dueTomorrow: 0, overdueCount: 0 });
+  const [plannedChapters, setPlannedChapters] = useState<any[]>([]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    getDueItems(user.id).then(setSrItems);
+    getSRStats(user.id).then(setSrStats);
+    
+    const today = new Date().toISOString().split('T')[0];
+    fetchStudyPlans(user.id, today).then(setPlannedChapters);
+  }, [user?.id]);
 
   const allSubjects = subjects ?? [];
 
@@ -72,7 +86,7 @@ export default function Dashboard() {
   const handleContinue = () => { /* track event */ };
 
   const handleSubjectClick = (subjectSlug: string) => {
-    navigate(`/learn/subject/${subjectSlug}?mode=quiz`);
+    navigate(`/learn/subject/${subjectSlug}`);
   };
 
   const handleLearnNew = () => {
@@ -96,9 +110,9 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-svh bg-gradient-to-b from-indigo-50 via-purple-50 to-pink-50 flex flex-col relative pb-[100px]">
+    <div className="min-h-svh bg-background flex flex-col relative">
 
-      <div className="flex-1 flex flex-col px-4 py-6 w-full max-w-5xl mx-auto space-y-6 lg:px-6 lg:py-8">
+      <div className="flex-1 flex flex-col px-4 py-6 w-full mx-auto space-y-6 lg:px-6 lg:py-8">
 
         {/* Continue Learning — only renders when there is an active session */}
         {lastConceptData ? (
@@ -113,7 +127,7 @@ export default function Dashboard() {
           </div>
         ) : null}
 
-        {/* Subjects */}
+        {/* Focus Today Section */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -128,21 +142,53 @@ export default function Dashboard() {
             isLoading={isFocusLoading}
             onLearnNew={handleLearnNew}
             onActiveRecall={handleActiveRecall}
+            srItems={srItems}
+            srStats={srStats}
+            plannedChapters={plannedChapters.map(p => ({
+              id: p.id,
+              name: p.chapters?.name ?? "Chapter",
+              subjectName: p.chapters?.subjects?.name ?? "Subject"
+            }))}
           />
         </motion.div>
 
-        {/* Subjects */}
+        {/* Planner Section — Moved above Subjects */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12, duration: 0.35 }}
+        >
+          <button
+            onClick={() => navigate("/planner")}
+            className="w-full flex items-center justify-between p-4 rounded-3xl border border-border bg-card shadow-sm hover:shadow-md transition-all group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                <Calendar className="h-5 w-5" />
+              </div>
+              <div className="text-left">
+                <p className="text-sm font-bold text-foreground">Personal Planner</p>
+                <p className="text-[11px] text-muted-foreground">View and manage your weekly goals</p>
+              </div>
+            </div>
+            <ChevronRight className="h-5 w-5 text-muted-foreground group-hover:translate-x-1 transition-transform" />
+          </button>
+        </motion.div>
+
+        {/* Subjects Section */}
         <div>
           <div className="flex items-center justify-between mb-4">
             <motion.h2
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-2xl sm:text-3xl font-display font-black flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-indigo-900 to-purple-900 bg-clip-text text-transparent drop-shadow-xl"
+              className="text-2xl sm:text-3xl font-display font-black flex items-center gap-2 sm:gap-3 text-foreground"
             >
               Your Subjects
-              <span className="text-xs bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full font-mono font-bold shadow-lg">
-                Class 11
-              </span>
+              {user?.selectedClassName && (
+                <span className="text-xs bg-primary/10 text-primary px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full font-mono font-bold">
+                  {user.selectedClassName}
+                </span>
+              )}
             </motion.h2>
           </div>
 
@@ -167,6 +213,8 @@ export default function Dashboard() {
                 >
                   <SubjectCard
                     {...subject}
+                    completedChapters={subject.completed_chapters_count}
+                    totalChapters={subject.total_chapters_count}
                     onClick={() => handleSubjectClick(subject.id)}
                     index={i}
                   />
@@ -176,6 +224,7 @@ export default function Dashboard() {
           </motion.div>
         </div>
 
+        {/* Streak and Graph Section — At the bottom */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -185,8 +234,6 @@ export default function Dashboard() {
         </motion.div>
 
       </div>
-
-      <BottomNav />
     </div>
   );
 }

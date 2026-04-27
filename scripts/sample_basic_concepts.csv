@@ -1,0 +1,4 @@
+id,chapter_id,question_text,difficulty,correct_index,explanation,xp_value
+93b76935-63d2-4959-a921-34060f0ddaac-1,93b76935-63d2-4959-a921-34060f0ddaac,"What is the SI unit of amount of substance?",easy,1,"The SI unit for amount of substance is mole.",10
+93b76935-63d2-4959-a921-34060f0ddaac-2,93b76935-63d2-4959-a921-34060f0ddaac,"Which of the following is a standard unit for pressure?",medium,0,"Pascal (Pa) is the SI unit for pressure.",10
+93b76935-63d2-4959-a921-34060f0ddaac-3,93b76935-63d2-4959-a921-34060f0ddaac,"How many significant figures are in 0.0025?",easy,2,"Leading zeros are not significant; 2 and 5 are significant.",10

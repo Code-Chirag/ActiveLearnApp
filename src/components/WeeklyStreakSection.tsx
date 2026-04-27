@@ -115,14 +115,14 @@ export default function WeeklyStreakSection({
 
     let cancelled = false;
 
-    fetchMonthlyDailyActivity(user.id, currentYear, selectedMonth)
-      .then((rows) => {
+    console.log("Fetching for user:", user.id); fetchMonthlyDailyActivity(user.id, currentYear, selectedMonth)
+      .then((rows) => { console.log("Fetched rows:", rows);
         if (cancelled) return;
 
         const mapped: Record<number, number> = {};
         for (const row of rows) {
           const date = new Date(`${row.activity_date}T00:00:00`);
-          const day = date.getDate();
+          const day = date.getUTCDate(); console.log("Parsed day:", day, "from", row.activity_date);
           mapped[day] = row.xp_earned ?? 0;
         }
 
@@ -139,21 +139,20 @@ export default function WeeklyStreakSection({
   }, [user?.id, currentYear, selectedMonth]);
 
   useEffect(() => {
-    const handleRefresh = () => {
+    const handleRefresh = async () => {
       if (!user?.id) return;
-      fetchMonthlyDailyActivity(user.id, currentYear, selectedMonth)
-        .then((rows) => {
-          const mapped: Record<number, number> = {};
-          for (const row of rows) {
-            const date = new Date(`${row.activity_date}T00:00:00`);
-            const day = date.getDate();
-            mapped[day] = row.xp_earned ?? 0;
-          }
-          setActivityMap(mapped);
-        })
-        .catch((error) => {
-          console.error("[WeeklyStreakSection] refreshMonthlyDailyActivity", error);
-        });
+      try {
+        const rows = await fetchMonthlyDailyActivity(user.id, currentYear, selectedMonth);
+        const mapped: Record<number, number> = {};
+        for (const row of rows) {
+          const date = new Date(`${row.activity_date}T00:00:00`);
+          const day = date.getUTCDate();
+          mapped[day] = row.xp_earned ?? 0;
+        }
+        setActivityMap(mapped);
+      } catch (error) {
+        console.error("[WeeklyStreakSection] refreshMonthlyDailyActivity", error);
+      }
     };
 
     window.addEventListener("dashboard:refresh", handleRefresh);
@@ -222,21 +221,21 @@ export default function WeeklyStreakSection({
   const consistencyPercent = Math.round((activeDays / daysInMonth) * 100);
 
   return (
-    <section className="rounded-3xl border border-orange-100/80 bg-gradient-to-br from-[#fcf9ff] via-[#f8f3ff] to-[#f4efff] p-4 shadow-[0_12px_32px_rgba(76,29,149,0.12)] sm:p-5">
+    <section className="rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8a69ff] to-[#b69dff] shadow-[0_8px_16px_rgba(124,58,237,0.25)]">
-            <Shield className="h-4 w-4 text-white" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
+            <Shield className="h-4 w-4 text-primary" />
           </div>
-          <p className="text-lg font-semibold text-slate-700">
+          <p className="text-lg font-semibold text-foreground">
             {streak} Day Streak
           </p>
         </div>
       </div>
 
       {/* Level / XP card */}
-      <div className="relative mt-3 rounded-2xl border border-orange-100 bg-white/70 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_18px_rgba(15,23,42,0.06)]">
+      <div className="relative mt-3 rounded-2xl border border-border bg-background p-3.5 shadow-sm">
         <AnimatePresence>
           {celebrationLevel !== null ? (
             <motion.div
@@ -244,7 +243,7 @@ export default function WeeklyStreakSection({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
               transition={{ duration: 0.28 }}
-              className="pointer-events-none absolute inset-x-3 top-3 z-10 overflow-hidden rounded-2xl border border-amber-200/80 bg-[linear-gradient(135deg,rgba(255,247,237,0.98),rgba(254,240,138,0.78)_42%,rgba(255,255,255,0.96))] px-4 py-3 shadow-[0_18px_36px_rgba(251,146,60,0.18)]"
+              className="pointer-events-none absolute inset-x-3 top-3 z-10 overflow-hidden rounded-2xl border border-border bg-card px-4 py-3 shadow-md"
             >
               <div className="absolute inset-0 opacity-80">
                 {[0, 1, 2, 3, 4].map((index) => (
@@ -276,17 +275,17 @@ export default function WeeklyStreakSection({
                   <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-amber-600">
                     Level Up
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">
+                  <p className="mt-1 text-sm font-semibold text-foreground">
                     Congratulations, Level {celebrationLevel} unlocked.
                   </p>
-                  <p className="mt-1 text-xs text-slate-600">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Level {celebrationLevel - 1} complete at {totalXp} XP.
                   </p>
                 </div>
                 <motion.div
                   animate={{ scale: [0.92, 1.12, 1] }}
                   transition={{ duration: 0.8, repeat: 1 }}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-[0_10px_22px_rgba(251,146,60,0.28)]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-white"
                 >
                   <Star className="h-5 w-5 fill-white" />
                 </motion.div>
@@ -295,7 +294,7 @@ export default function WeeklyStreakSection({
           ) : null}
         </AnimatePresence>
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-slate-700">
+          <div className="flex items-center gap-2 text-foreground">
             <Flame className="h-4 w-4 text-orange-500" />
             <p className="text-xl font-semibold leading-none">
               Level {level}, <span className="text-orange-500">{totalXp} XP</span>
@@ -303,39 +302,39 @@ export default function WeeklyStreakSection({
           </div>
           <div className="flex items-center gap-1 text-amber-400">
             <Star className="h-3.5 w-3.5 fill-amber-400" />
-            <span className="tracking-[0.18em] text-slate-300">IIIII</span>
+            <span className="tracking-[0.18em] text-muted-foreground">IIIII</span>
           </div>
         </div>
 
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-orange-400 via-amber-400 to-sky-400"
+            className="h-full rounded-full bg-primary"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
-        <p className="mt-2 text-base text-slate-500">
+        <p className="mt-2 text-base text-muted-foreground">
           Level {level} Progress:{" "}
-          <span className="font-semibold text-slate-700">{totalXp}</span> / {nextLevelThreshold} XP
+          <span className="font-semibold text-foreground">{totalXp}</span> / {nextLevelThreshold} XP
         </p>
       </div>
 
       {/* Chart card */}
-      <div className="mt-4 overflow-hidden rounded-[28px] border border-violet-100/80 bg-[radial-gradient(circle_at_top_left,_rgba(251,146,60,0.18),_transparent_24%),radial-gradient(circle_at_top_right,_rgba(96,165,250,0.16),_transparent_24%),linear-gradient(180deg,rgba(255,255,255,0.92),rgba(246,243,255,0.94))] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_18px_34px_rgba(76,29,149,0.08)]">
+      <div className="mt-4 overflow-hidden rounded-[28px] border border-border bg-card p-3 shadow-sm">
         {/* Chart header + month selector */}
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-violet-400">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
               Daily Activity
             </p>
-            <p className="mt-1 text-base font-semibold text-slate-700">
+            <p className="mt-1 text-base font-semibold text-foreground">
               {MONTHS[selectedMonth]} learning graph
             </p>
-            <p className="mt-1 text-sm text-slate-500">
-              Averaging <span className="font-semibold text-violet-600">{avgDayXp} XP</span> on active days this month.
+            <p className="mt-1 text-sm text-muted-foreground">
+              Averaging <span className="font-semibold text-primary">{avgDayXp} XP</span> on active days this month.
             </p>
           </div>
-          <div className="rounded-full border border-violet-100 bg-white/90 px-3 py-1 text-xs font-semibold text-violet-500 shadow-sm">
+          <div className="rounded-full border border-border bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
             {daysInMonth} days
           </div>
         </div>
@@ -355,9 +354,8 @@ export default function WeeklyStreakSection({
                   isSelected
                     ? "border-transparent bg-gradient-to-r from-[#7c3aed] via-[#8b5cf6] to-[#2563eb] text-white shadow-[0_10px_18px_rgba(109,40,217,0.25)]"
                     : isFutureMonth
-                    ? "border-slate-200 bg-slate-100 text-slate-300 cursor-not-allowed"
-                    : "border-white/90 bg-white/90 text-slate-500 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-600",
-                ].join(" ")}
+                    ? "border-border bg-muted text-muted-foreground cursor-not-allowed"
+                    : "border-border bg-card text-muted-foreground hover:border-primary hover:bg-muted hover:text-foreground",                ].join(" ")}
               >
                 {m}
               </button>
@@ -366,28 +364,28 @@ export default function WeeklyStreakSection({
         </div>
 
         {/* Bar chart — every day of selected month */}
-        <div className="rounded-[24px] border border-white/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(244,241,255,0.92))] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
+        <div className="rounded-[24px] border border-border bg-background p-3 shadow-sm">
           <div className="mb-2 flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Every day of {MONTHS[selectedMonth]}
             </p>
-            <p className="text-xs font-medium text-slate-400">
+            <p className="text-xs font-medium text-muted-foreground">
               Peak: {MONTHS[selectedMonth]} {bestDay.day}
             </p>
           </div>
 
-          <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-violet-100/70 bg-white/75 px-3 py-2 text-[11px] font-medium text-slate-400">
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-border bg-muted/50 px-3 py-2 text-[11px] font-medium text-muted-foreground">
             <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
               Logged XP
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+              <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground" />
               Future day
             </div>
             </div>
-            <span className="text-violet-500">Hover bars for details</span>
+            <span className="text-primary">Hover bars for details</span>
           </div>
 
         <div className="h-44 w-full">
@@ -410,26 +408,25 @@ export default function WeeklyStreakSection({
                 </linearGradient>
               </defs>
 
-              <CartesianGrid strokeDasharray="4 4" stroke="#ece7ff" vertical={false} />
+              <CartesianGrid strokeDasharray="4 4" stroke="hsl(var(--border))" vertical={false} />
               <XAxis
                 dataKey="day"
                 tickLine={false}
                 axisLine={false}
                 interval={xAxisInterval}
-                tick={{ fontSize: 10, fill: "#94a3b8", fontWeight: 700 }}
+                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))", fontWeight: 700 }}
                 tickMargin={10}
               />
               <YAxis hide domain={[0, "dataMax + 15"]} />
               <Tooltip
-                cursor={{ fill: "rgba(167,139,250,0.08)" }}
+                cursor={{ fill: "hsl(var(--primary) / 0.1)" }}
                 contentStyle={{
                   borderRadius: 16,
-                  border: "1px solid #ede9fe",
-                  backgroundColor: "rgba(255,255,255,0.97)",
-                  boxShadow: "0 18px 30px rgba(76,29,149,0.12)",
+                  border: "1px solid hsl(var(--border))",
+                  backgroundColor: "hsl(var(--background))",
+                  color: "hsl(var(--foreground))",
                   fontSize: 12,
                   fontWeight: 600,
-                  color: "#475569",
                 }}
                 formatter={(value: number) =>
                   value > 0 ? [`${value} XP`, "XP Earned"] : ["No data yet", ""]
@@ -441,7 +438,7 @@ export default function WeeklyStreakSection({
                 dataKey="xp"
                 shape={<ChartBarShape />}
                 barSize={14}
-                background={{ fill: "rgba(226,232,240,0.34)", radius: 999 }}
+                background={{ fill: "hsl(var(--muted))", radius: 999 }}
               >
                 {dailyPoints.map((point) => {
                   let fill = "url(#dailyXpBar)";
@@ -456,7 +453,7 @@ export default function WeeklyStreakSection({
                     <Cell
                       key={`${point.day}-${fill}`}
                       fill={fill}
-                      stroke={point.isToday ? "#fdba74" : "transparent"}
+                      stroke={point.isToday ? "hsl(var(--warning))" : "transparent"}
                       strokeWidth={point.isToday ? 1.5 : 0}
                     />
                   );
@@ -467,13 +464,13 @@ export default function WeeklyStreakSection({
         </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-600">
+            <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               Best day: {MONTHS[selectedMonth]} {bestDay.day}
             </span>
-            <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-600">
+            <span className="rounded-full bg-warning/10 px-3 py-1 text-xs font-semibold text-warning">
               {avgDayXp} XP average
             </span>
-            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-600">
+            <span className="rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">
               {activeDays} active days
             </span>
           </div>

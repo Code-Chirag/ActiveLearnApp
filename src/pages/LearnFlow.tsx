@@ -6,7 +6,8 @@ import WatchScreen from "@/components/WatchScreen";
 import GaugeScreen from "@/components/GaugeScreen";
 import PracticeScreen from "@/components/PracticeScreen";
 import { Lesson, Question, DifficultyLevel } from "@/data/lessonTypes";
-import { CheckCircle, Trophy } from "lucide-react";
+import { QualityScore } from "@/types/spacedRepetition";
+import { CheckCircle, Trophy, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import {
   fetchChapterContextById,
@@ -19,6 +20,7 @@ import {
 } from "@/services/api";
 import { upsertUserProgress } from "@/services/supabaseUserProgress";
 import { getLessonContent } from "@/services/contentRepository";
+import { upsertSRItem } from "@/services/spacedRepetition";
 
 type Screen = "watch" | "gauge" | "practice" | "done";
 type ConfidenceLevel = "low" | "medium" | "high";
@@ -59,6 +61,7 @@ export default function LearnFlow() {
   const [currentDifficulty, setCurrentDifficulty] =
     useState<DifficultyLevel>("easy");
   const [questionsPool, setQuestionsPool] = useState<Question[]>([]);
+  const [quizResults, setQuizResults] = useState<{questionId: string, qualityScore: QualityScore}[]>([]);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [totalXP, setTotalXP] = useState(0);
@@ -108,11 +111,15 @@ export default function LearnFlow() {
     difficulty: DifficultyLevel,
     usedIds: string[]
   ): Question | null => {
-    if (!data) return null;
+    if (!data) {
+      console.error("[LearnFlow] Data not loaded during pickRandomQuestion");
+      return null;
+    }
 
     const preferred = data.questions[difficulty].filter(
       (question) => !usedIds.includes(question.id)
     );
+    console.log(`[LearnFlow] Picking question. Difficulty: ${difficulty}, Preferred count: ${preferred.length}`);
 
     if (preferred.length > 0) {
       return preferred[Math.floor(Math.random() * preferred.length)];
@@ -122,7 +129,10 @@ export default function LearnFlow() {
       .flatMap((level) => data.questions[level])
       .filter((question) => !usedIds.includes(question.id));
 
+    console.log(`[LearnFlow] Fallback count: ${fallback.length}`);
+
     if (fallback.length === 0) {
+      console.warn("[LearnFlow] No questions available in pool");
       return null;
     }
 
@@ -130,10 +140,14 @@ export default function LearnFlow() {
   };
 
   const initializeQuestionsPool = (confidence: ConfidenceLevel) => {
-    if (!data) return;
+    if (!data) {
+      console.error("[LearnFlow] Data not loaded during initializeQuestionsPool");
+      return;
+    }
 
     const startingDifficulty = getStartingDifficulty(confidence);
     const firstQuestion = pickRandomQuestion(startingDifficulty, []);
+    console.log("[LearnFlow] Initializing quiz. Confidence:", confidence, "Starting difficulty:", startingDifficulty, "First question found:", !!firstQuestion);
 
     hasSavedSessionRef.current = false;
     setSelectedConfidence(confidence);
@@ -156,6 +170,16 @@ export default function LearnFlow() {
 
   const handleAnswer = async (isCorrect: boolean) => {
     if (!currentQuestion) return;
+
+    let score: QualityScore = 3;
+    if (isCorrect) {
+      if (selectedConfidence === "high") score = 5;
+      else if (selectedConfidence === "medium") score = 4;
+      else score = 3;
+    } else {
+      score = 2; 
+    }
+    setQuizResults(prev => [...prev, { questionId: currentQuestion.id, qualityScore: score }]);
 
     if (isCorrect) {
       setCorrectAnswers((prev) => prev + 1);
@@ -289,13 +313,19 @@ export default function LearnFlow() {
       const allSaved = results.every(Boolean);
       hasSavedSessionRef.current = allSaved;
 
+      if (allSaved && resolvedChapterContext?.chapterId) {
+        for (const res of quizResults) {
+           await upsertSRItem(user.id, resolvedChapterContext.chapterId, res.questionId, res.qualityScore);
+        }
+      }
+
       if (allSaved) {
         await upsertDailyActivity({
           userId: user.id,
           xpEarned: totalXP,
           quizzesCompleted: 1,
         });
-        window.dispatchEvent(new Event("dashboard:refresh"));
+        setTimeout(() => window.dispatchEvent(new Event("dashboard:refresh")), 300);
       }
 
       if (!resolvedChapterContext) {
@@ -359,9 +389,20 @@ export default function LearnFlow() {
   }
 
   return (
-    <div className="min-h-svh bg-gradient-to-b from-indigo-50 via-purple-50 to-pink-50 flex flex-col pb-[100px]">
-      <div className="pt-6">
-        <ProgressStepper currentStep={currentScreen} />
+    <div className="min-h-svh bg-background flex flex-col pb-[100px]">
+      <div className="pt-6 px-4">
+        <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-3 shadow-sm">
+          <button
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-2 text-sm font-semibold text-foreground transition-all hover:bg-muted/80 shadow-sm"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back
+          </button>
+          <div className="flex-1 px-4">
+            <ProgressStepper currentStep={currentScreen} />
+          </div>
+        </div>
       </div>
 
       <div className="flex-1 flex flex-col justify-center px-4 py-8">

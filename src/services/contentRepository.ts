@@ -34,6 +34,14 @@ function buildFallbackChapterContent(lesson: Lesson): ChapterContent {
         type: "intro",
         title: "Overview",
         body: lesson.description,
+        solvedQuestions: [
+          {
+            id: "sq-1",
+            question: `What is the key takeaway from ${lesson.topic}?`,
+            answer: lesson.description,
+            explanation: "The overview provides the foundational context for this chapter.",
+          },
+        ],
       },
       {
         id: "key-focus",
@@ -44,6 +52,14 @@ function buildFallbackChapterContent(lesson: Lesson): ChapterContent {
           "Read the chapter overview",
           "Watch the lesson video",
           "Practice the adaptive quiz",
+        ],
+        solvedQuestions: [
+          {
+            id: "sq-2",
+            question: "How should you start learning this chapter?",
+            answer: "Begin with the overview and the lesson video.",
+            explanation: "Following the structured flow ensures better retention of concepts.",
+          },
         ],
       },
     ],
@@ -204,18 +220,14 @@ function buildSeedLesson(subject: string, topic: string): Lesson | null {
 }
 
 async function loadChemistryLesson(topic: string): Promise<Lesson> {
-  const chemistryModule = await import("../data/chemistry/questionBanks.json");
-  const chemistryBank = chemistryModule.default || chemistryModule;
-  const lesson = chemistryBank[topic];
-
-  if (!lesson) {
-    throw new Error(`Unknown chemistry category: ${topic}`);
+  // Fallback directly to seed data since the JSON file is now removed
+  const seedLesson = buildSeedLesson("chemistry", topic);
+  
+  if (seedLesson) {
+    return seedLesson;
   }
 
-  return {
-    ...lesson,
-    chapterContent: lesson.chapterContent || buildFallbackChapterContent(lesson),
-  };
+  throw new Error(`Unknown chemistry topic: ${topic}`);
 }
 
 async function loadGenericLesson(subject: string, topic: string): Promise<Lesson> {
@@ -288,10 +300,7 @@ export async function getLessonContent(
     try {
       return await apiContentRepository.getLesson(subject, topic, classSlug);
     } catch (error) {
-      if (!allowJsonFallback) {
-        throw error;
-      }
-      console.warn("[contentRepository] Falling back to JSON lesson content", error);
+      console.warn("[contentRepository] API failed, falling back to JSON lesson content", error);
     }
   }
 
@@ -311,10 +320,7 @@ export async function getChapterContent(
         chapterSlug
       );
     } catch (error) {
-      if (!allowJsonFallback) {
-        throw error;
-      }
-      console.warn("[contentRepository] Falling back to JSON chapter content", error);
+      console.warn("[contentRepository] API failed, falling back to JSON chapter content", error);
     }
   }
 

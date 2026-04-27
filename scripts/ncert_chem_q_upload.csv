@@ -1,0 +1,21 @@
+chapter_id,difficulty,question_text,explanation,correct_index,xp_value,is_active
+4745d606-3378-449f-b631-939406c7dcef,easy,Which of the following is the SI unit for amount of substance?,The mole is the SI unit for amount of substance.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,What is the mass of one mole of Carbon-12 atoms?,The mass of one mole of Carbon-12 is 12 grams.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,How many atoms are in 1 mole of an element?,Avogadro's number is 6.022 x 10^23.,0,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,What is the molar mass of H2O?,Atomic masses H is 1 and O is 16. (2*1) + 16 = 18 g/mol.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,What is the empirical formula of glucose (C6H12O6)?,The ratio is 1:2:1.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,Which of these is a homogeneous mixture?,Solutions appear uniform throughout.,0,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,How many significant figures are in 0.0025?,Leading zeros are not significant.,0,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,What is the volume of 1 mole of gas at STP?,At STP 1 mole occupies 22.4 liters.,2,10,true
+4745d606-3378-449f-b631-939406c7dcef,hard,Which law states that equal volumes of gases contain equal molecules?,Avogadro Law applies to gases at same T and P.,3,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,What is the chemical symbol for Gold?,Gold comes from the Latin word Aurum.,2,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,Calculate molarity of 1 mole in 1L solution.,Molarity = moles / liters = 1/1.,0,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,What is the atomic mass unit (amu) defined relative to?,It is 1/12th the mass of Carbon-12.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,Which state of matter has definite shape and volume?,Solids have fixed structure.,0,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,What is the mass percent of Carbon in CO2?,C=12 O=16. 12/44 * 100 approx 27%.,2,10,true
+4745d606-3378-449f-b631-939406c7dcef,hard,What is the limiting reagent in a reaction?,The reagent that is consumed completely first.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,Pure water has a pH of?,Neutral water is pH 7.,1,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,Which property is dependent on amount of matter?,Extensive properties change with size.,0,10,true
+4745d606-3378-449f-b631-939406c7dcef,easy,Which is a physical change?,Freezing water is reversible.,2,10,true
+4745d606-3378-449f-b631-939406c7dcef,hard,How many protons are in a neutral Sodium atom?,Atomic number of Na is 11.,2,10,true
+4745d606-3378-449f-b631-939406c7dcef,medium,What is the formula for Nitric Acid?,Nitric acid is HNO3.,3,10,true

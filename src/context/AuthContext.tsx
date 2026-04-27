@@ -4,6 +4,7 @@ import {
   ensureCurrentUserProfile,
   fetchUserProfileWithClass,
   updateUserSelectedClass,
+  updateUserProfile,
 } from '@/services/supabaseUserProgress';
 import { upsertDailyActivity } from '@/services/api';
 
@@ -21,6 +22,8 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<{success: boolean; error?: string}>;
   signup: (email: string, password: string, name?: string, selectedClassId?: string) => Promise<{success: boolean; error?: string}>;
   setSelectedClass: (classId: string) => Promise<boolean>;
+  updateProfile: (updates: { name?: string }) => Promise<boolean>;
+  refreshUser: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -65,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         id: authUser.id,
         email: authUser.email || profile.email || '',
         name: profile.name || (authUser.user_metadata?.name as string) || 'Learner',
-        selectedClassId: profile.selected_class_id || null,
+        selectedClassId: profile.selected_class_id || (authUser.user_metadata?.selected_class_id as string) || null,
         selectedClassSlug: profile.selected_class_slug || null,
         selectedClassName: profile.selected_class_name || null,
       });
@@ -81,12 +84,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const { data: { session } } = await supabase.auth.getSession();
         
         if (session?.user) {
-          const userData: User = {
+          setUser(prev => ({
+            ...prev,
             id: session.user.id,
             email: session.user.email || '',
-            name: session.user.user_metadata?.name || 'Learner',
-          };
-          setUser(userData);
+            name: (session.user.user_metadata?.name as string) || prev?.name || 'Learner',
+            selectedClassId: (session.user.user_metadata?.selected_class_id as string) || prev?.selectedClassId || null,
+          } as User));
           hydrateUserProfile(session.user);
           recordLoginActivity(session.user.id);
         }
@@ -103,20 +107,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (session?.user) {
-          const userData: User = {
+          setUser(prev => ({
+            ...prev,
             id: session.user.id,
             email: session.user.email || '',
-            name: session.user.user_metadata?.name || 'Learner',
-          };
-          setUser(userData);
+            name: (session.user.user_metadata?.name as string) || prev?.name || 'Learner',
+            selectedClassId: (session.user.user_metadata?.selected_class_id as string) || prev?.selectedClassId || null,
+          } as User));
           hydrateUserProfile(session.user);
-          recordLoginActivity(session.user.id);
         } else {
           setUser(null);
         }
       }
     );
-
     return () => subscription?.unsubscribe();
   }, []);
 
@@ -237,6 +240,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return true;
   };
 
+  const refreshUser = async () => {
+    if (!user?.id) return;
+    const profile = await fetchUserProfileWithClass(user.id);
+    if (!profile) return;
+
+    setUser({
+      id: user.id,
+      email: user.email || profile.email || '',
+      name: profile.name || user.name || 'Learner',
+      selectedClassId: profile.selected_class_id || null,
+      selectedClassSlug: profile.selected_class_slug || null,
+      selectedClassName: profile.selected_class_name || null,
+    });
+  };
+
+  const updateProfile = async (updates: { name?: string }): Promise<boolean> => {
+    if (!user?.id) return false;
+
+    const updated = await updateUserProfile(user.id, updates);
+    if (!updated) return false;
+
+    await refreshUser();
+    return true;
+  };
+
   const logout = async () => {
     try {
       console.log('Supabase logout starting...');
@@ -263,7 +291,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, setSelectedClass, logout }}>
+    <AuthContext.Provider value={{ user, login, signup, setSelectedClass, updateProfile, refreshUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

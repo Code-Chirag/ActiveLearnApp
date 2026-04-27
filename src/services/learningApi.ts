@@ -47,7 +47,6 @@ async function fetchLessonPayload(
     .eq("slug", chapterSlug)
     .eq("subjects.slug", subjectSlug)
     .eq("subjects.classes.slug", classSlug)
-    .eq("is_active", true)
     .maybeSingle();
 
   if (chapterError) {
@@ -75,7 +74,6 @@ async function fetchLessonPayload(
     .from("questions")
     .select("id, difficulty, question_text, correct_index, explanation, xp_value")
     .eq("chapter_id", chapter.id)
-    .eq("is_active", true)
     .order("created_at", { ascending: true });
 
   if (questionsError) {

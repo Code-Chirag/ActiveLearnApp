@@ -28,6 +28,9 @@ export interface Concept {
   videoUrl: string;
   videoDuration: number;
   mastered: boolean;
+  pdfUrl?: string;
+  extraNotesUrl?: string;
+  extraNotesLabel?: string;
 }
 
 export interface Question {

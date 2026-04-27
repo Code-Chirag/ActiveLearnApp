@@ -78,8 +78,8 @@ export default function ClassSelectorModal({
                     onClick={() => handleSelectClass(classOption.id)}
                     className={`w-full p-3 rounded-xl transition-all text-left font-semibold flex items-center justify-between group ${
                       isActive
-                        ? "bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-300 dark:from-indigo-900/30 dark:to-purple-900/30 dark:border-indigo-700"
-                        : "bg-slate-50 border border-transparent hover:border-indigo-200 dark:bg-white/5 dark:hover:border-white/20"
+                        ? "bg-muted border-primary"
+                        : "bg-card border-border hover:border-primary"
                     }`}
                   >
                     <div className="flex items-center gap-3 flex-1">

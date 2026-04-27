@@ -23,57 +23,86 @@ export interface ClassOption {
 
 /**
  * Ensure the authenticated user also exists in the public users table.
+ * Uses a singleton promise to prevent concurrent calls from causing race conditions.
  */
+let ensureProfilePromise: Promise<boolean> | null = null;
+
 export async function ensureCurrentUserProfile(): Promise<boolean> {
-  try {
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+  if (ensureProfilePromise) {
+    return ensureProfilePromise;
+  }
 
-    if (authError || !user) {
-      console.error('Error fetching authenticated user:', authError);
-      return false;
-    }
+  ensureProfilePromise = (async () => {
+    try {
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
 
-    const profile: AppUserProfile = {
-      id: user.id,
-      email: user.email || '',
-      name: user.user_metadata?.name || 'Learner',
-      avatar_url: user.user_metadata?.avatar_url || null,
-      selected_class_id: user.user_metadata?.selected_class_id || null,
-    };
-
-    const { error } = await supabase
-      .from('users')
-      .upsert(profile, { onConflict: 'id' });
-
-    if (error) {
-      const message = error.message || '';
-      // Legacy schema compatibility: older users table may not have selected_class_id.
-      if (message.includes("selected_class_id")) {
-        const { selected_class_id: _omit, ...legacyProfile } = profile;
-        const { error: legacyError } = await supabase
-          .from('users')
-          .upsert(legacyProfile, { onConflict: 'id' });
-
-        if (legacyError) {
-          console.error('Error ensuring user profile (legacy fallback):', legacyError);
-          return false;
-        }
-
-        return true;
+      if (authError || !user) {
+        console.error('Error fetching authenticated user:', authError);
+        return false;
       }
 
-      console.error('Error ensuring user profile:', error);
-      return false;
-    }
+      // Check if profile already exists
+      const { data: existingProfile, error: fetchError } = await supabase
+        .from('users')
+        .select('id')
+        .eq('id', user.id)
+        .maybeSingle();
 
-    return true;
-  } catch (error) {
-    console.error('Database error:', error);
-    return false;
-  }
+      if (fetchError) {
+        console.error('Error checking existing profile:', fetchError);
+      }
+
+      // Only upsert if it doesn't exist
+      if (!existingProfile) {
+        const profile: AppUserProfile = {
+          id: user.id,
+          email: user.email || '',
+          name: user.user_metadata?.name || 'Learner',
+          avatar_url: user.user_metadata?.avatar_url || null,
+          selected_class_id: user.user_metadata?.selected_class_id || null,
+        };
+
+        const { error } = await supabase
+          .from('users')
+          .upsert(profile, { onConflict: 'id' });
+
+        if (error) {
+          const message = error.message || '';
+          if (message.includes("selected_class_id")) {
+            const { selected_class_id: _omit, ...legacyProfile } = profile;
+            const { error: legacyError } = await supabase
+              .from('users')
+              .upsert(legacyProfile, { onConflict: 'id' });
+
+            if (legacyError) {
+              console.error('Error ensuring user profile (legacy fallback):', legacyError);
+              return false;
+            }
+            return true;
+          }
+
+          console.error('Error ensuring user profile:', error);
+          return false;
+        }
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Database error:', error);
+      return false;
+    } finally {
+      // Small delay before clearing the promise to handle rapid successive calls
+      // but still allow fresh checks later in the session if needed.
+      setTimeout(() => {
+        ensureProfilePromise = null;
+      }, 2000);
+    }
+  })();
+
+  return ensureProfilePromise;
 }
 
 export async function fetchAvailableClasses(): Promise<ClassOption[]> {
@@ -95,72 +124,90 @@ export async function fetchAvailableClasses(): Promise<ClassOption[]> {
   }
 }
 
+/**
+ * Fetch user profile with class info.
+ * Uses a singleton promise to prevent concurrent calls for the same user.
+ */
+let fetchProfilePromises: Record<string, Promise<UserProfileWithClass | null>> = {};
+
 export async function fetchUserProfileWithClass(
   userId: string
 ): Promise<UserProfileWithClass | null> {
-  try {
-    const { data: profile, error: profileError } = await supabase
-      .from('users')
-      .select('id,email,name,avatar_url,selected_class_id')
-      .eq('id', userId)
-      .maybeSingle();
+  if (fetchProfilePromises[userId]) {
+    return fetchProfilePromises[userId];
+  }
 
-    let resolvedProfile = profile;
-    if (profileError) {
-      const message = profileError.message || '';
-      if (message.includes('selected_class_id')) {
-        const { data: legacyProfile, error: legacyProfileError } = await supabase
-          .from('users')
-          .select('id,email,name,avatar_url')
-          .eq('id', userId)
-          .maybeSingle();
-
-        if (legacyProfileError) {
-          console.error('Error fetching user profile (legacy fallback):', legacyProfileError);
-          return null;
-        }
-
-        resolvedProfile = {
-          ...legacyProfile,
-          selected_class_id: null,
-        } as AppUserProfile;
-      } else {
-        console.error('Error fetching user profile:', profileError);
-        return null;
-      }
-    }
-
-    if (!resolvedProfile) {
-      return null;
-    }
-
-    let selectedClassSlug: string | null = null;
-    let selectedClassName: string | null = null;
-
-    if (resolvedProfile.selected_class_id) {
-      const { data: classRow, error: classError } = await supabase
-        .from('classes')
-        .select('slug,name')
-        .eq('id', resolvedProfile.selected_class_id)
+  fetchProfilePromises[userId] = (async () => {
+    try {
+      const { data: profile, error: profileError } = await supabase
+        .from('users')
+        .select('id,email,name,avatar_url,selected_class_id')
+        .eq('id', userId)
         .maybeSingle();
 
-      if (classError) {
-        console.error('Error fetching selected class:', classError);
-      } else {
-        selectedClassSlug = classRow?.slug || null;
-        selectedClassName = classRow?.name || null;
-      }
-    }
+      let resolvedProfile = profile;
+      if (profileError) {
+        const message = profileError.message || '';
+        if (message.includes('selected_class_id')) {
+          const { data: legacyProfile, error: legacyProfileError } = await supabase
+            .from('users')
+            .select('id,email,name,avatar_url')
+            .eq('id', userId)
+            .maybeSingle();
 
-    return {
-      ...resolvedProfile,
-      selected_class_slug: selectedClassSlug,
-      selected_class_name: selectedClassName,
-    };
-  } catch (error) {
-    console.error('Database error:', error);
-    return null;
-  }
+          if (legacyProfileError) {
+            console.error('Error fetching user profile (legacy fallback):', legacyProfileError);
+            return null;
+          }
+
+          resolvedProfile = {
+            ...legacyProfile,
+            selected_class_id: null,
+          } as AppUserProfile;
+        } else {
+          console.error('Error fetching user profile:', profileError);
+          return null;
+        }
+      }
+
+      if (!resolvedProfile) {
+        return null;
+      }
+
+      let selectedClassSlug: string | null = null;
+      let selectedClassName: string | null = null;
+
+      if (resolvedProfile.selected_class_id) {
+        const { data: classRow, error: classError } = await supabase
+          .from('classes')
+          .select('slug,name')
+          .eq('id', resolvedProfile.selected_class_id)
+          .maybeSingle();
+
+        if (classError) {
+          console.error('Error fetching selected class:', classError);
+        } else {
+          selectedClassSlug = classRow?.slug || null;
+          selectedClassName = classRow?.name || null;
+        }
+      }
+
+      return {
+        ...resolvedProfile,
+        selected_class_slug: selectedClassSlug,
+        selected_class_name: selectedClassName,
+      };
+    } catch (error) {
+      console.error('Database error:', error);
+      return null;
+    } finally {
+      setTimeout(() => {
+        delete fetchProfilePromises[userId];
+      }, 2000);
+    }
+  })();
+
+  return fetchProfilePromises[userId];
 }
 
 export async function updateUserSelectedClass(
@@ -168,25 +215,33 @@ export async function updateUserSelectedClass(
   classId: string
 ): Promise<boolean> {
   try {
-    const { error } = await supabase
+    // 1. Update public.users table
+    const { error: dbError } = await supabase
       .from('users')
       .update({ selected_class_id: classId })
       .eq('id', userId);
 
-    if (error) {
-      const message = error.message || '';
-      if (message.includes('selected_class_id')) {
-        // Legacy schema compatibility: treat as non-fatal when column is absent.
-        return true;
+    if (dbError) {
+      const message = dbError.message || '';
+      if (!message.includes('selected_class_id')) {
+        console.error('Error updating selected class in DB:', dbError);
+        return false;
       }
+      // If column is missing, we still try to update auth metadata
+    }
 
-      console.error('Error updating selected class:', error);
-      return false;
+    // 2. Sync with Supabase Auth metadata for persistence across sessions/refreshes
+    const { error: authError } = await supabase.auth.updateUser({
+      data: { selected_class_id: classId }
+    });
+
+    if (authError) {
+      console.error('Error syncing class to auth metadata:', authError);
     }
 
     return true;
   } catch (error) {
-    console.error('Database error:', error);
+    console.error('Database error updating selected class:', error);
     return false;
   }
 }
@@ -450,6 +505,45 @@ export async function upsertWeakConcept(
     return true;
   } catch (error) {
     console.error('Database error:', error);
+    return false;
+  }
+}
+
+/**
+ * Update user profile (name, avatar etc) in the users table and sync with Auth metadata
+ */
+export async function updateUserProfile(
+  userId: string,
+  updates: Partial<AppUserProfile>
+): Promise<boolean> {
+  try {
+    // 1. Update public.users table
+    const { error: dbError } = await supabase
+      .from('users')
+      .update(updates)
+      .eq('id', userId);
+
+    if (dbError) {
+      console.error('Error updating user profile in DB:', dbError);
+      return false;
+    }
+
+    // 2. Sync with Supabase Auth metadata for persistence across sessions/refreshes
+    if (updates.name || updates.avatar_url) {
+      const { error: authError } = await supabase.auth.updateUser({
+        data: { 
+          name: updates.name,
+          avatar_url: updates.avatar_url 
+        }
+      });
+      if (authError) {
+        console.error('Error syncing profile to auth metadata:', authError);
+      }
+    }
+
+    return true;
+  } catch (error) {
+    console.error('Database error updating profile:', error);
     return false;
   }
 }

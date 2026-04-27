@@ -1,0 +1,6 @@
+id,chapter_id,question_text,difficulty,explanation
+ch1_q1,4745d606-3378-449f-b631-939406c7dcef,Which of the following is the SI unit for the amount of substance?,easy,The mole is the SI unit defined for the amount of substance.
+ch1_q2,4745d606-3378-449f-b631-939406c7dcef,What is the mass of one mole of Carbon-12 atoms?,easy,The mass of one mole of Carbon-12 is exactly 12 grams by definition.
+ch1_q3,4745d606-3378-449f-b631-939406c7dcef,How many atoms are present in 1 mole of an element?,easy,Avogadro's number (6.022 x 10^23) represents the number of atoms in 1 mole.
+ch1_q4,4745d606-3378-449f-b631-939406c7dcef,What is the molar mass of H2O?,medium,Atomic mass of H is 1 and O is 16. (2*1) + 16 = 18 g/mol.
+ch1_q5,4745d606-3378-449f-b631-939406c7dcef,What is the empirical formula of glucose (C6H12O6)?,medium,The ratio C:H:O is 6:12:6, which simplifies to 1:2:1, so CH2O.

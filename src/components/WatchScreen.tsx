@@ -75,16 +75,16 @@ export default function WatchScreen({
         transition={{ delay: 0.2 }}
         className="mb-8"
       >
-        <h2 className="text-3xl font-display font-bold text-gray-900 mb-3">
+        <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-slate-100 mb-3">
           {topic}
         </h2>
-        <p className="text-lg text-gray-700 leading-relaxed mb-6">
+        <p className="text-lg text-gray-700 dark:text-slate-300 leading-relaxed mb-6">
           {description}
         </p>
 
         {/* Info Cards */}
         <div className="grid grid-cols-2 gap-3 mb-8">
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200/50">
+          <div className="bg-card rounded-xl p-4 border border-border">
             <p className="text-xs font-semibold text-blue-700 uppercase tracking-widest">
               Duration
             </p>

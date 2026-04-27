@@ -78,6 +78,8 @@ interface DashboardStats {
     icon: string;
     xp: number;
     completionPercent: number;
+    completed_chapters_count: number;
+    total_chapters_count: number;
   }>;
   isLoading: boolean;
 }
@@ -87,6 +89,7 @@ export function useDashboardData(): DashboardStats {
   const selectedClassSlug = user?.selectedClassSlug ?? "class-11";
 
   const [subjectProgress, setSubjectProgress] = useState<SubjectProgress[]>([]);
+  const [allSubjectStats, setAllSubjectStats] = useState<Record<string, { completed: number; total: number }>>({});
   const [weakChapters, setWeakChapters] = useState<WeakChapter[]>([]);
   const [activeSession, setActiveSession] = useState<ActiveSession | null>(null);
   const [legacyProgress, setLegacyProgress] = useState<LegacyProgressRow[]>([]);
@@ -103,6 +106,7 @@ export function useDashboardData(): DashboardStats {
   useEffect(() => {
     if (!user?.id) {
       setSubjectProgress([]);
+      setAllSubjectStats({});
       setWeakChapters([]);
       setActiveSession(null);
       setLegacyProgress([]);
@@ -120,8 +124,9 @@ export function useDashboardData(): DashboardStats {
         .eq("user_id", user.id),
     ])
       .then(([dashboard, recentActivityDates, legacyRes]) => {
-        const { subjectProgress, weakChapters, activeSession } = dashboard;
+        const { subjectProgress, weakChapters, activeSession, allSubjectStats } = dashboard;
         setSubjectProgress(subjectProgress);
+        setAllSubjectStats(allSubjectStats);
         setWeakChapters(weakChapters);
         setActiveSession(activeSession);
         setActivityDates(recentActivityDates);
@@ -177,7 +182,7 @@ export function useDashboardData(): DashboardStats {
         normalizeSubjectKey(subject.name),
       ]);
       const dbRow = subjectProgress.find(
-        (p) => p.subjects?.slug === subject.id || p.subject_id === subject.id
+        (p) => normalizeSubjectKey(p.subjects?.slug) === normalizeSubjectKey(subject.id) || p.subject_id === subject.id
       );
       const legacyRows = legacyProgress.filter((progressRow) =>
         subjectKeys.has(normalizeSubjectKey(progressRow.subject))
@@ -187,15 +192,24 @@ export function useDashboardData(): DashboardStats {
         ? Math.max(...legacyRows.map((row) => row.mastery_percent || 0))
         : 0;
 
+      // Use stats, attempting lookup by slug (if key is slug) or fallback to ID
+      const stats = allSubjectStats[subject.id] || Object.values(allSubjectStats).find((s: any) => s.slug === subject.id);
+
+      const total = stats?.total ?? 0;
+      const completed = stats?.completed ?? 0;
+      const chapterCompletionPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
       return {
         id: subject.id,
         name: subject.name,
         icon: subject.icon,
         xp: (dbRow?.xp ?? 0) + legacyXp,
-        completionPercent: dbRow?.mastery_percent ?? legacyMastery,
+        completionPercent: chapterCompletionPercent,
+        completed_chapters_count: completed,
+        total_chapters_count: total,
       };
     });
-  }, [selectedClassSlug, subjectProgress, legacyProgress]);
+  }, [selectedClassSlug, subjectProgress, legacyProgress, allSubjectStats]);
 
   return {
     streak,
@@ -203,7 +217,7 @@ export function useDashboardData(): DashboardStats {
     masteryPercent,
     selectedClassSlug,
     lastConceptData,
-    weakConceptsCount: weakChapters.length,
+    weakConceptsCount: (weakChapters || []).length,
     subjects,
     isLoading,
   };

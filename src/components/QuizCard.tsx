@@ -69,7 +69,7 @@ export default function QuizCard({ question, current, total, onAnswer, difficult
         className="flex-1 flex flex-col"
       >
         <div className="flex items-center justify-between">
-          <span className="text-xs font-display font-bold tracking-widest uppercase text-muted-foreground">
+          <span className="text-xs font-display font-bold tracking-widest uppercase text-muted-foreground dark:text-slate-400">
             Question {current + 1}/{total}
           </span>
           <span
@@ -82,7 +82,7 @@ export default function QuizCard({ question, current, total, onAnswer, difficult
             {difficulty}
           </span>
         </div>
-        <h2 className="mt-2 text-lg font-display font-semibold text-foreground leading-tight">
+        <h2 className="mt-2 text-lg font-display font-semibold text-foreground leading-tight dark:text-slate-100">
           {question.text}
         </h2>
 
@@ -98,7 +98,7 @@ export default function QuizCard({ question, current, total, onAnswer, difficult
               className={`w-full text-left p-4 rounded-lg border-2 font-body transition-all min-h-[48px]
                 ${getOptionClass(opt.id)}`}
             >
-              <span className="text-foreground">{opt.text}</span>
+              <span className="text-foreground dark:text-slate-200">{opt.text}</span>
             </motion.button>
           ))}
         </div>
@@ -113,23 +113,22 @@ export default function QuizCard({ question, current, total, onAnswer, difficult
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className={`fixed bottom-0 left-0 right-0 p-5 pb-8 rounded-t-2xl z-50
-              ${state === "correct" ? "bg-success" : "bg-destructive"}`}
+              ${state === "correct" ? "bg-emerald-600" : "bg-rose-600"}`}
           >
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
             >
-              <h3 className="text-lg font-display font-bold text-primary-foreground">
+              <h3 className="text-lg font-display font-bold text-white">
                 {state === "correct" ? "You're a natural! 🎉" : "Not quite 🤔"}
               </h3>
-              <div className="mt-2 p-3 bg-card/20 rounded-lg">
-                <p className="text-sm text-primary-foreground/90">{question.explanation}</p>
+              <div className="mt-2 p-3 bg-black/10 rounded-lg">
+                <p className="text-sm text-white/95">{question.explanation}</p>
               </div>
               <button
                 onClick={handleContinue}
-                className="w-full mt-4 py-3 rounded-lg font-display font-semibold text-foreground bg-card btn-press"
-                style={{ boxShadow: "0 4px 0 0 hsl(0 0% 80%)" }}
+                className="w-full mt-4 py-3 rounded-lg font-display font-semibold text-slate-900 bg-white btn-press"
               >
                 {state === "correct" ? "Keep Going →" : "Got It →"}
               </button>

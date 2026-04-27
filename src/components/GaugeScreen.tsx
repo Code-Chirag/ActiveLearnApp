@@ -110,7 +110,7 @@ export default function GaugeScreen({ onSelect }: GaugeScreenProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
-        className="mt-8 p-4 rounded-xl bg-blue-50 border border-blue-200/50"
+        className="mt-8 p-4 rounded-xl bg-card border border-border"
       >
         <div className="flex items-start gap-3">
           <Brain className="w-5 h-5 text-blue-700 flex-shrink-0 mt-0.5" />

@@ -57,13 +57,13 @@ export default function PracticeScreen({
   };
 
   if (!currentQuestion) {
-    return <div>Loading question...</div>;
+    return <div className="text-foreground p-4">Loading question...</div>;
   }
 
   const difficultyColors = {
-    easy: "bg-orange-100 text-orange-700",
-    medium: "bg-yellow-100 text-yellow-700",
-    hard: "bg-red-100 text-red-700",
+    easy: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    medium: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400",
+    hard: "bg-red-500/10 text-red-600 dark:text-red-400",
   };
 
   return (
@@ -76,19 +76,19 @@ export default function PracticeScreen({
       {/* Progress Bar */}
       <div className="mb-8">
         <div className="flex justify-between items-center mb-3">
-          <span className="text-sm font-semibold text-gray-700">
+          <span className="text-sm font-semibold text-muted-foreground">
             Question {questionIndex + 1} of {totalQuestions}
           </span>
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-orange-500" />
-            <span className="font-semibold text-gray-900">{totalXP} XP</span>
+            <span className="font-semibold text-foreground">{totalXP} XP</span>
           </div>
         </div>
-        <div className="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+        <div className="w-full h-2.5 bg-muted rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
-            className="h-full bg-gradient-to-r from-purple-600 to-indigo-600"
+            className="h-full bg-primary"
           />
         </div>
       </div>
@@ -100,7 +100,7 @@ export default function PracticeScreen({
         className="mb-8"
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-2xl font-display font-bold text-gray-900">
+          <h3 className="text-2xl font-display font-bold text-foreground dark:text-slate-100">
             {currentQuestion.question}
           </h3>
           <span
@@ -132,18 +132,18 @@ export default function PracticeScreen({
                 disabled={isAnswered}
                 className={`w-full p-4 rounded-xl text-left font-semibold transition-all duration-300 border-2 ${
                   showCorrect
-                    ? "bg-green-50 border-green-400 text-green-900"
+                    ? "bg-emerald-500/10 border-emerald-500 text-emerald-900 dark:text-emerald-100"
                     : showIncorrect
-                      ? "bg-red-50 border-red-400 text-red-900"
+                      ? "bg-red-500/10 border-red-500 text-red-900 dark:text-red-100"
                       : isSelected
-                        ? "bg-purple-50 border-purple-400 text-purple-900"
-                        : "bg-white border-gray-200 text-gray-900 hover:border-purple-300 hover:bg-purple-50/30"
+                        ? "bg-primary/10 border-primary text-primary"
+                        : "bg-card border-border text-foreground hover:border-primary hover:bg-muted"
                 } ${isAnswered ? "cursor-default" : "cursor-pointer"}`}
               >
                 <div className="flex items-center justify-between">
                   <span>{option}</span>
-                  {showCorrect && <CheckCircle className="w-5 h-5" />}
-                  {showIncorrect && <XCircle className="w-5 h-5" />}
+                  {showCorrect && <CheckCircle className="w-5 h-5 text-emerald-600" />}
+                  {showIncorrect && <XCircle className="w-5 h-5 text-red-600" />}
                 </div>
               </motion.button>
             );
@@ -160,31 +160,31 @@ export default function PracticeScreen({
             exit={{ opacity: 0, y: -10 }}
             className={`p-6 rounded-xl mb-8 border-2 ${
               isCorrect
-                ? "bg-green-50 border-green-200"
-                : "bg-red-50 border-red-200"
+                ? "bg-emerald-500/10 border-emerald-500/20"
+                : "bg-red-500/10 border-red-500/20"
             }`}
           >
             <div className="flex items-start gap-3 mb-3">
               {isCorrect ? (
-                <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-0.5" />
               ) : (
                 <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" />
               )}
               <div className="flex-1">
                 <h4
                   className={`font-bold text-lg mb-2 ${
-                    isCorrect ? "text-green-900" : "text-red-900"
+                    isCorrect ? "text-emerald-900 dark:text-emerald-100" : "text-red-900 dark:text-red-100"
                   }`}
                 >
                   {isCorrect ? "Excellent!" : "Not quite right"}
                 </h4>
-                <p className={isCorrect ? "text-green-800" : "text-red-800"}>
+                <p className={isCorrect ? "text-emerald-800 dark:text-emerald-200" : "text-red-800 dark:text-red-200"}>
                   {currentQuestion.explanation}
                 </p>
               </div>
             </div>
             {isCorrect && (
-              <div className="flex items-center gap-2 text-sm font-bold text-green-700 bg-green-100/50 px-3 py-2 rounded-lg w-fit">
+              <div className="flex items-center gap-2 text-sm font-bold text-emerald-700 bg-emerald-500/10 px-3 py-2 rounded-lg w-fit">
                 <Zap className="w-4 h-4" />
                 +{xpGain} XP Earned!
               </div>
@@ -194,18 +194,30 @@ export default function PracticeScreen({
       </AnimatePresence>
 
       {/* Next Button */}
-      {isAnswered && (
+      <div className="flex flex-col gap-3 mt-8">
+        {isAnswered && (
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            onClick={handleNext}
+            className="w-full py-4 px-6 rounded-xl font-bold text-primary-foreground bg-primary hover:shadow-lg transition-all"
+          >
+            {questionIndex + 1 >= totalQuestions
+              ? "Complete Journey"
+              : "Next Question"}
+          </motion.button>
+        )}
+        
         <motion.button
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          onClick={handleNext}
-          className="w-full py-4 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:shadow-lg hover:shadow-purple-500/25 hover:-translate-y-1 transition-all"
+          transition={{ delay: 0.1 }}
+          onClick={onComplete}
+          className="w-full py-3 px-6 rounded-xl font-semibold text-destructive hover:bg-destructive/10 transition-all border border-transparent hover:border-destructive/20"
         >
-          {questionIndex + 1 >= totalQuestions
-            ? "Complete Journey"
-            : "Next Question"}
+          Submit Early
         </motion.button>
-      )}
+      </div>
     </motion.div>
   );
 }

@@ -39,7 +39,6 @@ Deno.serve(async (request) => {
       .eq("slug", chapterSlug)
       .eq("subjects.slug", subjectSlug)
       .eq("subjects.classes.slug", classSlug)
-      .eq("is_active", true)
       .maybeSingle();
 
     if (chapterError) throw chapterError;
@@ -61,8 +60,7 @@ Deno.serve(async (request) => {
     const { data: questions, error: questionsError } = await supabase
       .from("questions")
       .select("id,difficulty,question_text,correct_index,explanation")
-      .eq("chapter_id", chapter.id)
-      .eq("is_active", true);
+      .eq("chapter_id", chapter.id);
 
     if (questionsError) throw questionsError;
 

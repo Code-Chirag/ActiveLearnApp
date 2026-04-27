@@ -17,7 +17,7 @@ export default function BottomNav() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white/82 backdrop-blur-2xl border-t border-slate-200/80 shadow-[0_-14px_40px_rgba(148,163,184,0.18)] z-50 md:hidden dark:bg-slate-950/70 dark:border-white/10 dark:shadow-[0_-14px_40px_rgba(2,6,23,0.35)]">
+    <div className="fixed bottom-0 left-0 right-0 bg-white/82 backdrop-blur-2xl border-t border-slate-200/80 shadow-[0_-14px_40px_rgba(148,163,184,0.18)] z-50 dark:bg-slate-950/70 dark:border-white/10 dark:shadow-[0_-14px_40px_rgba(2,6,23,0.35)]">
       <motion.div
         initial={{ y: 100 }}
         animate={{ y: 0 }}
